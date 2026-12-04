@@ -1,7 +1,7 @@
 from PIL import Image
 import os, glob
 
-root = r'C:\Users\APPLE DOOR\Documents\My Projects\goldentitab.github.io\images'
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images')
 quality = 82
 
 for jpg in glob.glob(os.path.join(root, '*.jpg')):
