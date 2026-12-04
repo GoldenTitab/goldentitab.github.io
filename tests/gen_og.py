@@ -1,7 +1,7 @@
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-root = r'C:\Users\APPLE DOOR\Documents\My Projects\goldentitab.github.io\images'
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'images')
 
 og = Image.new('RGB', (1200, 630), '#f6eef2')
 d = ImageDraw.Draw(og)
