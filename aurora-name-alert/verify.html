@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aurora Name Alert — تأیید ایمیل / Email verification</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
+    display: grid; place-items: center; background: #0b1020; color: #eef2ff; }
+  main { max-width: 26rem; margin: 1rem; padding: 2rem; border-radius: 1rem;
+    background: #151b33; text-align: center; }
+  h1 { font-size: 1.25rem; } p { line-height: 1.9; }
+  button { background: none; border: 1px solid #3b4670; color: #aebadd;
+    border-radius: 2rem; padding: .35rem 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Aurora Name Alert</h1>
+  <p id="msg">…</p>
+  <button id="langBtn" type="button"></button>
+</main>
+<script src="common.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  let lang = pickLang(location.search, navigator.language);
+  const userId = params.get("userId") || "";
+  const secret = params.get("secret") || "";
+  let state = "working"; // working | ok | fail | missing | network
+  function render() {
+    const t = STRINGS[lang];
+    document.documentElement.lang = t.lang;
+    document.documentElement.dir = t.dir;
+    document.getElementById("title").textContent = t.verifyTitle;
+    document.getElementById("msg").textContent =
+      state === "ok" ? t.verifyOk :
+      state === "fail" ? t.verifyFail :
+      state === "missing" ? t.missingParams :
+      state === "network" ? t.network : t.verifyWorking;
+    document.getElementById("langBtn").textContent = t.switchTo;
+  }
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "fa" ? "en" : "fa"; render();
+  });
+  render();
+  if (!userId || !secret) { state = "missing"; render(); }
+  else {
+    verifyEmail((...a) => fetch(...a), userId, secret)
+      .then((ok) => { state = ok ? "ok" : "fail"; render(); })
+      .catch(() => { state = "network"; render(); });
+  }
+</script>
+</body>
+</html>

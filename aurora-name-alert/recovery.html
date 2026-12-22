@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aurora Name Alert — رمز جدید / New password</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
+    display: grid; place-items: center; background: #0b1020; color: #eef2ff; }
+  main { max-width: 26rem; margin: 1rem; padding: 2rem; border-radius: 1rem;
+    background: #151b33; text-align: center; }
+  h1 { font-size: 1.25rem; } p { line-height: 1.9; }
+  label { display: block; text-align: start; margin: 1rem 0; }
+  input { width: 100%; box-sizing: border-box; margin-top: .4rem; padding: .7rem;
+    border-radius: .6rem; border: 1px solid #3b4670; background: #0b1020; color: inherit; }
+  button[type=submit] { width: 100%; padding: .8rem; border: 0; border-radius: .6rem;
+    background: #00b6f0; color: #04222e; font-weight: 700; cursor: pointer; }
+  button[type=submit]:disabled { opacity: .5; cursor: wait; }
+  #langBtn { background: none; border: 1px solid #3b4670; color: #aebadd;
+    border-radius: 2rem; padding: .35rem 1rem; cursor: pointer; margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">Aurora Name Alert</h1>
+  <p id="msg"></p>
+  <form id="form">
+    <label><span id="pwLabel"></span>
+      <input id="password" type="password" minlength="8" required
+             autocomplete="new-password">
+    </label>
+    <button id="submitBtn" type="submit"></button>
+  </form>
+  <button id="langBtn" type="button"></button>
+</main>
+<script src="common.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  let lang = pickLang(location.search, navigator.language);
+  const userId = params.get("userId") || "";
+  const secret = params.get("secret") || "";
+  let state = (!userId || !secret) ? "missing" : "form";
+  // form | working | ok | fail | weak | missing | network
+  function render() {
+    const t = STRINGS[lang];
+    document.documentElement.lang = t.lang;
+    document.documentElement.dir = t.dir;
+    document.getElementById("title").textContent = t.recoveryTitle;
+    document.getElementById("pwLabel").textContent = t.newPassword;
+    document.getElementById("submitBtn").textContent =
+      state === "working" ? t.resetWorking : t.resetBtn;
+    document.getElementById("submitBtn").disabled = state === "working";
+    document.getElementById("form").hidden = state === "ok" || state === "missing";
+    document.getElementById("msg").textContent =
+      state === "ok" ? t.resetOk :
+      state === "fail" ? t.resetFail :
+      state === "weak" ? t.weakPassword :
+      state === "missing" ? t.missingParams :
+      state === "network" ? t.network : "";
+    document.getElementById("langBtn").textContent = t.switchTo;
+  }
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "fa" ? "en" : "fa"; render();
+  });
+  document.getElementById("form").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const password = document.getElementById("password").value;
+    if (password.length < 8) { state = "weak"; render(); return; }
+    state = "working"; render();
+    resetPassword((...a) => fetch(...a), userId, secret, password)
+      .then((ok) => { state = ok ? "ok" : "fail"; render(); })
+      .catch(() => { state = "network"; render(); });
+  });
+  render();
+</script>
+</body>
+</html>
