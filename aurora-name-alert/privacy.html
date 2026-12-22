@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Name Alert — حریم خصوصی / Privacy Policy</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
+    background: #0b1020; color: #eef2ff; }
+  main { max-width: 42rem; margin: 2rem auto; padding: 2rem; border-radius: 1rem;
+    background: #151b33; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.1rem; margin-top: 1.6rem; color: #9fd8ff; }
+  p, li { line-height: 1.9; }
+  button { background: none; border: 1px solid #3b4670; color: #aebadd;
+    border-radius: 2rem; padding: .35rem 1rem; cursor: pointer; float: inline-end; }
+  .updated { color: #aebadd; font-size: .9rem; }
+  a { color: #9fd8ff; }
+</style>
+</head>
+<body>
+<main>
+  <button id="langBtn" type="button"></button>
+  <div id="content"></div>
+</main>
+<script>
+const TEXT = {
+  fa: { lang: "fa", dir: "rtl", switchTo: "English", html: `
+    <h1>🔔 Aurora Name Alert — حریم خصوصی</h1>
+    <p class="updated">آخرین به‌روزرسانی: 2026-12-22</p>
+    <h2>چه داده‌ای ذخیره می‌شه</h2>
+    <ul>
+      <li>ایمیل حساب شما (احراز هویت Appwrite؛ رمز عبور به‌صورت هش‌شده توسط Appwrite نگه داشته می‌شه و ما هرگز متن ساده‌ش رو نمی‌بینیم).</li>
+      <li>داده‌ی اشتراک: تاریخ تست رایگان و اشتراک، پلن، شناسه‌های پرداخت Telegram Stars، استفاده از کد تخفیف/لایسنس رایگان، یک شناسه‌ی نصب فعال، زبان انتخابی و پیام‌های پشتیبانی که از ربات می‌فرستید.</li>
+    </ul>
+    <h2>چه چیزی هرگز از دستگاه شما خارج نمی‌شه</h2>
+    <ul>
+      <li>صدای کلاس و تشخیص گفتار کاملاً آفلاین روی دستگاه خودتان انجام می‌شه. هیچ صدایی آپلود، ضبط یا ارسال نمی‌شه.</li>
+      <li>متن صفحه و چت اصلاً خوانده نمی‌شه، مگر خودتان نظارت چت رو روشن کنید؛ حتی در آن صورت هم روی دستگاه خودتان بررسی می‌شه و هرگز آپلود نمی‌شه.</li>
+      <li>نام شما و شکل‌های دیگر صدا زدنتان فقط داخل اکستنشن روی دستگاه خودتان می‌مونه.</li>
+    </ul>
+    <h2>پرداخت</h2>
+    <p>اشتراک از طریق ربات تلگرام ما با Telegram Stars فروخته می‌شه. پرداخت رو تلگرام پردازش می‌کنه و ما فقط شناسه‌ی پرداخت، مبلغ و شناسه‌ی کاربری تلگرام شما رو دریافت می‌کنیم. اطلاعات کارت بانکی دست ما نیست.</p>
+    <h2>فروش داده و تبلیغات</h2>
+    <p>داده‌ی شما فروخته نمی‌شه و برای تبلیغات استفاده نمی‌شه.</p>
+    <h2>حقوق شما</h2>
+    <p>هر وقت خواستید از داخل اکستنشن خارج شوید. بازپرداخت تا 3 روز بعد از خرید از طریق ربات ممکنه (دستور <code>/refund</code>). برای حذف حساب و داده‌ی اشتراک، از پشتیبانی ربات پیام بدید: <a href="https://t.me/AuroraNameAlertBot">@AuroraNameAlertBot</a></p>` },
+  en: { lang: "en", dir: "ltr", switchTo: "فارسی", html: `
+    <h1>🔔 Aurora Name Alert — Privacy Policy</h1>
+    <p class="updated">Last updated: 2026-12-22</p>
+    <h2>What we store</h2>
+    <ul>
+      <li>Your account email (Appwrite Auth; passwords are hashed and stored by Appwrite, never by us in plain text).</li>
+      <li>Subscription data: trial/subscription dates, plan, Telegram Stars payment ids, promo/free-license usage, one active install id, language choice, and support messages you send through the bot.</li>
+    </ul>
+    <h2>What never leaves your device</h2>
+    <ul>
+      <li>Class audio and speech recognition run fully offline on your device. No audio is uploaded, recorded, or sent anywhere.</li>
+      <li>Page/chat text is not read at all unless you explicitly turn chat watch on; even then it is matched locally and never uploaded.</li>
+      <li>Your name and its variants stay in the extension on your device.</li>
+    </ul>
+    <h2>Payments</h2>
+    <p>Subscriptions are sold through our Telegram bot in Telegram Stars. Telegram processes the payment; we receive only the payment id, amount, and your Telegram user id. We never see your card details.</p>
+    <h2>No sale of data, no ads</h2>
+    <p>Your data is never sold and never used for advertising.</p>
+    <h2>Your rights</h2>
+    <p>Sign out anytime in the extension. Refunds are available within 3 days of purchase via the bot (<code>/refund</code>). To delete your account and subscription data, message support in the bot: <a href="https://t.me/AuroraNameAlertBot">@AuroraNameAlertBot</a></p>` },
+};
+let lang = (navigator.language || "").toLowerCase().startsWith("fa") ? "fa" : "en";
+function render() {
+  const t = TEXT[lang];
+  document.documentElement.lang = t.lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById("content").innerHTML = t.html;
+  document.getElementById("langBtn").textContent = t.switchTo;
+}
+document.getElementById("langBtn").addEventListener("click", () => {
+  lang = lang === "fa" ? "en" : "fa"; render();
+});
+render();
+</script>
+</body>
+</html>
