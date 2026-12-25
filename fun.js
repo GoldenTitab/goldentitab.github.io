@@ -5,7 +5,6 @@ let an,ac,bins=new Uint8Array(32),level=0;
 async function music(){if(!au.paused)return au.pause();
 if(!ac&&location.protocol.startsWith("http")){ac=new AudioContext;an=ac.createAnalyser();an.fftSize=64;ac.createMediaElementSource(au).connect(an).connect(ac.destination)}
 try{await ac?.resume();await au.play()}catch{toast(lang=="fa"?"پخش موزیک ممکن نشد":"Could not play music")}}
-au.onplay=()=>$("#play").textContent="❚❚";au.onpause=()=>$("#play").textContent="▶";
 $("#play").onclick=music;
 // aurora sky follows pointer and music
 const sky=$("#sky"),g=sky.getContext("2d");let mx=.5,my=.3,skyT=0;
