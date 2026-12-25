@@ -172,3 +172,7 @@ p,.intro-copy .mute{max-width:none}
 [dir=rtl] .intro-stick::after{background:linear-gradient(270deg,color-mix(in oklab,var(--bg) 78%,transparent),transparent 55%)}
 .intro-copy .mute{max-width:42ch}
 @media(max-width:780px){.intro-copy{width:100%;justify-content:flex-end;padding-top:var(--s3)}}
+
+/* Who I am: card full-width edge-to-edge, plain background (no photo) */
+#about{padding-inline:0}
+#about .about-spread{width:100%;border-inline:0;border-radius:0;padding-inline:var(--edge)}
