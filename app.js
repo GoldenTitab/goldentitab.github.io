@@ -1,13 +1,13 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const MAIL="suicidewithmeagain@gmail.com",GH="https://github.com/GoldenTitab";
-const SOC=[["GitHub",GH],["X","https://x.com/GoldenTitabExe"],["Instagram","https://www.instagram.com/GoldenTitab.exe"],["Telegram","https://t.me/AuroraUXUI_Studio"]];
+const SOC=[["GitHub",GH],["X","https://x.com/GoldenTitabExe"],["Instagram","https://www.instagram.com/GoldenTitab.exe"],["Telegram","https://t.me/AuroraUXUI_Studio"],["LinkedIn","https://www.linkedin.com/in/ali-d-shah/"]];
 const P=[["deutsch","Deutsch-Pronunciation","Web Design","HTML, CSS, JavaScript"],["aurora","Aurora","Flutter Dart Design","Flutter, Dart, Hive"],["music","First-App","Flutter Dart","Flutter, Dart, Firebase"],["luffy","Monkey-D.-Luffy","Web Design","HTML, CSS, JavaScript"],["gibberish","gibberish-decoder","Web Design","JavaScript, Chrome Extension"]].map((a,i)=>({n:i+1,img:a[0],repo:a[1],cat:a[2],tags:a[3]}));
 // Aurora first: the two featured cards
 [P[0],P[1]]=[P[1],P[0]];
 const X={en:{work:"Work",about:"About",journey:"Journey",contact:"Contact",lab:"Try the design live",hue:"Accent color",rad:"Corner radius",font:"Font",blur:"Glass blur",alpha:"Glass transparency",reset:"Reset",search:"Search projects",none:"No project matches. Try another word or filter.",copy:"Copy email",copied:"Email copied",sending:"Sending…",sent:"Message sent. Thank you!",fail:"Could not send. Your text is saved; email me instead.",mail:"Send by email",close:"Close",goal:"Goal",cmd:"Type a command or project name",th:"Change theme",skip:"Skip to main content",nav:"Main navigation",music:"Toggle music",top:"Back to top",langLabel:"Switch to Persian",ln:"فارسی",lv:["Strongest","Confident","Working knowledge","Learning"]},
 fa:{work:"کارها",about:"درباره من",journey:"مسیر",contact:"تماس",lab:"طراحی رو زنده تغییر بده",hue:"رنگ اصلی",rad:"گردی گوشه‌ها",font:"فونت",blur:"محو شیشه‌ای",alpha:"شفافیت شیشه",reset:"بازنشانی",search:"جستجوی پروژه",none:"پروژه‌ای پیدا نشد. عبارت یا فیلتر دیگه‌ای رو امتحان کن.",copy:"کپی ایمیل",copied:"ایمیل کپی شد",sending:"در حال ارسال…",sent:"پیام ارسال شد. ممنون!",fail:"ارسال نشد. متنت ذخیره شده؛ می‌تونی ایمیل بزنی.",mail:"ارسال با ایمیل",close:"بستن",goal:"هدف",cmd:"دستور یا اسم پروژه رو بنویس",th:"تغییر پوسته",skip:"رفتن به محتوای اصلی",nav:"ناوبری اصلی",music:"روشن/خاموش کردن موزیک",top:"برگشت به بالا",langLabel:"Switch to English",ln:"English",lv:["قوی‌ترین","مسلط","آشنایی کاربردی","در حال یادگیری"]}};
-let lang=store.get("aliLang");lang=lang=="fa"||lang=="en"?lang:"en";let filter="all",term="",T,x;
+let lang=new URLSearchParams(location.search).get("lang")||store.get("aliLang");lang=lang=="fa"||lang=="en"?lang:"en";let filter="all",term="",T,x;
 const setTheme=t=>{document.documentElement.dataset.theme=t;store.set("aliTheme",t);$("#theme")?.setAttribute("aria-pressed",t==="dark");document.querySelector('meta[name="theme-color"]')?.setAttribute("content",t==="dark"?"#040615":"#f5f4ff")};
 const savedTheme=store.get("aliTheme");setTheme(savedTheme=="dark"||savedTheme=="light"?savedTheme:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
 const css=(k,v)=>{document.documentElement.style.setProperty(k,v)};
@@ -40,12 +40,12 @@ setMeta('meta[property="og:locale"]',lang=="fa"?"fa_IR":"en_US");
 setMeta('meta[property="og:locale:alternate"]',lang=="fa"?"en_US":"fa_IR");
 $("#main").innerHTML=buildMain();
 $("#foot").innerHTML=buildFoot();cards();
-const f=$("#form")||document.createElement("form");let draft={};try{draft=JSON.parse(store.get("aliDraft"))||{}}catch{}
+const f=$("#form")||document.createElement("form");let draft={};try{draft=JSON.parse(sessionStorage.getItem("aliDraft"))||{}}catch{}try{localStorage.removeItem("aliDraft")}catch{}
 for(const k of["name","email","projectScope","message"])if(typeof draft[k]=="string"&&f.elements[k])f.elements[k].value=draft[k];
-f.oninput=()=>store.set("aliDraft",JSON.stringify(Object.fromEntries(new FormData(f))));
+f.oninput=()=>{try{sessionStorage.setItem("aliDraft",JSON.stringify(Object.fromEntries(new FormData(f))))}catch{}};
 f.onsubmit=async e=>{e.preventDefault();const s=$("#status"),b=f.querySelector(".primary"),data=new FormData(f);b.disabled=true;s.textContent=x.sending;
 const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
-try{const res=await fetch("https://formspree.io/f/xkjrprpb",{method:"POST",body:data,headers:{Accept:"application/json"},signal:ctl.signal});if(!res.ok)throw 0;f.reset();store.set("aliDraft","{}");s.textContent=x.sent}
+try{const res=await fetch("https://formspree.io/f/xkjrprpb",{method:"POST",body:data,headers:{Accept:"application/json"},signal:ctl.signal});if(!res.ok)throw 0;f.reset();try{sessionStorage.removeItem("aliDraft")}catch{}s.textContent=x.sent}
 catch{s.innerHTML=`${x.fail} <a href="mailto:${MAIL}?body=${encodeURIComponent(data.get("message")||"")}">${x.mail}</a>`}finally{clearTimeout(tm);b.disabled=false}};
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&$$("#nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+e.target.id))),{rootMargin:"-40% 0px -55%"});$$("section").forEach(s=>seen.observe(s));render.seen?.disconnect();render.seen=seen}
 const toggleLang=()=>{lang=lang=="fa"?"en":"fa";render();$("#ann").textContent=T.langAnnounce},toggleTheme=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
@@ -62,5 +62,6 @@ else if(d.p)open(d.p);else if("close" in d)$("#detail").close();else if("copy" i
 const FONTS={vazir:"V,Tahoma,sans-serif",shabnam:"Shabnam,V,Tahoma,sans-serif",estedad:"Estedad,V,Tahoma,sans-serif",inter:"Inter,V,Tahoma,sans-serif",poppins:"Poppins,V,Tahoma,sans-serif"};
 let fontsLoaded=false;function apply(){if(ft!=="vazir"&&!fontsLoaded){fontsLoaded=true;const l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&family=Inter:wght@100..900&family=Poppins:wght@300;400;500;600;700;800&family=Shabnam:wght@400;500;700&display=swap";document.head.append(l)}css("--h",h);css("--r",r+"px");css("--font",FONTS[ft]||FONTS.vazir);css("--glass-blur",bl+"px");css("--glass-alpha",al+"%");store.set("aliHue2",h);store.set("aliRad",r);store.set("aliFont",ft);store.set("aliBlur",bl);store.set("aliAlpha",al)}apply();
 document.addEventListener("input",e=>{const t=e.target;if(t.id=="hue"){h=t.value;apply()}if(t.id=="rad"){r=t.value;apply()}if(t.id=="font"){ft=t.value;apply()}if(t.id=="blur"){bl=t.value;apply()}if(t.id=="alpha"){al=100-t.value;apply()}if(t.id=="s"){term=t.value;cards()}if(t.id=="q")palette(t.value)});
+document.addEventListener("click",e=>{if(e.target.closest("[data-pal]"))openPal()});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.code=="KeyK"){e.preventDefault();openPal()}if(e.key=="Enter"&&e.target.id=="q"){e.preventDefault();run(0)}});
 term="";render();if(location.hash)try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()}catch{}
