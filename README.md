@@ -3,6 +3,8 @@ Static site, no build step. Pages: `index.html`, `experience.html`, `case-*.html
 - Text (EN/FA): `content.js` (original dictionary) and `X`/`X2` in `app.js`/`pages.js`; skills, timeline tags: `data.js`
 - Projects list: `P` in `app.js`; colors, spacing, borders: tokens at the top of `style.css`
 - Page builders: `pages.js`; interactions: `fun.js`; gate, menu, hero frames, stack, music: `extra.js`
+
+- Security headers: `_headers` (Netlify/Cloudflare Pages format) is scoped to the portfolio pages only, so `koi/`, `auroralist/` and `aurora-name-alert/` keep their own policies. GitHub Pages ignores `_headers` entirely — on the current host only the CSP `<meta>` in each page applies, and frame-ancestors/X-Frame-Options/Permissions-Policy/nosniff/referrer headers are NOT sent. No HSTS is set (host-managed). Verify with response headers on the actual host; the file's existence proves nothing.
 - Music: the gate's Enter button starts it (browsers block sound before a click/tap); it resumes on other pages. Press `?` on the site for keyboard shortcuts.
 - `tests/` come from the original site and target the old markup; update them before running `npm test`.
 

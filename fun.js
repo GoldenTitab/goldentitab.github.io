@@ -108,6 +108,6 @@ const k=e.key.toLowerCase();
 if(k>="1"&&k<="6")go(SEC[k-1]);
 else if(k=="/"&&$("#s")){e.preventDefault();$("#work").scrollIntoView();$("#s").focus()}
 else if(k=="m")music();else if(k=="t")toggleTheme();else if(k=="l")toggleLang();else if(k=="?"||k=="؟")help()});
-document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(!s)return;term=s.dataset.s;$("#s").value=term;filter="all";$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f=="all"));cards();
+document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(!s)return;window.__announceResults=true;term=s.dataset.s;$("#s").value=term;filter="all";$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f=="all"));cards();
 const n=$$("#grid .card").length;toast(n?`${term}: ${n}`:(lang=="fa"?`${term}: هنوز پروژه عمومی نداره`:`${term}: no public project yet`));$("#work").scrollIntoView({behavior:calm?"auto":"smooth"})});
 addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;$("#bar").style.width=(m>0?scrollY/m*100:0)+"%"},{passive:true});
