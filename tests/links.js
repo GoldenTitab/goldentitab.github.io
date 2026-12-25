@@ -51,8 +51,8 @@ for (const f of htmlFiles) {
     }
 }
 
-const js = fs.readFileSync('script.js', 'utf8');
-for (const m of js.matchAll(/(?:MUSIC_SRC|src)\s*=\s*["']([^"']+)["']/g)) {
+const js = ['app.js', 'pages.js', 'fun.js', 'extra.js'].map(f => fs.readFileSync(f, 'utf8')).join('\n');
+for (const m of js.matchAll(/["']((?:images|audio|fonts)\/[^"'`$]+\.(?:jpg|jpeg|png|svg|mp3|webp|woff2))["']/g)) {
     const target = m[1];
     if (target.startsWith('http') || checkedAssets.has(target)) continue;
     checkedAssets.add(target);

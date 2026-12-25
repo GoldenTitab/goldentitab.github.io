@@ -3,9 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
 <title>Ali's Koi Pond</title>
 <meta name="description" content="A living koi pond drawn from Ali D. Shah's GitHub activity. Every tile is a day, every colour on the koi is a language.">
-<link rel="icon" href="pond.svg" type="image/svg+xml">
+<link rel="canonical" href="https://goldentitab.github.io/koi/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ali's Koi Pond">
+<meta property="og:description" content="A living koi pond drawn from Ali D. Shah's GitHub activity.">
+<meta property="og:url" content="https://goldentitab.github.io/koi/">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -24,7 +32,7 @@
   .pond-wrap { position: relative; border-radius: 16px; }
   svg#pond { display: block; width: 100%; height: auto; border-radius: 16px; overflow: hidden; touch-action: manipulation; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
-  .controls button { font: inherit; font-size: 13px; color: #C9D1D9; background: #161B22; border: 1px solid #30363D; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .controls button { font: inherit; font-size: 13px; min-height: 44px; color: #C9D1D9; background: #161B22; border: 1px solid #30363D; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
   .controls button:hover { border-color: #00D9FF; color: #FFFFFF; }
   .controls button:focus-visible { outline: 2px solid #00D9FF; outline-offset: 2px; }
   svg#pond .tile { cursor: pointer; }

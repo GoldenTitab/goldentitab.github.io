@@ -8,41 +8,42 @@ try{await ac?.resume();await au.play()}catch{toast(lang=="fa"?"پخش موزیک
 au.onplay=()=>$("#play").textContent="❚❚";au.onpause=()=>$("#play").textContent="▶";
 $("#play").onclick=music;
 // aurora sky follows pointer and music
-const sky=$("#sky"),g=sky.getContext("2d"),eq=$("#eq").getContext("2d");let mx=.5,my=.3;
+const sky=$("#sky"),g=sky.getContext("2d");let mx=.5,my=.3,skyT=0;
 const size=()=>{sky.width=innerWidth/3;sky.height=innerHeight/3};size();addEventListener("resize",size);
 addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
-function frame(t){const W=sky.width,H=sky.height;if(an)an.getByteFrequencyData(bins);level=au.paused?0:bins.reduce((a,b)=>a+b,0)/8160;
+function frame(t){if(t-skyT<33){if(!calm)requestAnimationFrame(frame);return}skyT=t;const W=sky.width,H=sky.height;if(an)an.getByteFrequencyData(bins);level=au.paused?0:bins.reduce((a,b)=>a+b,0)/8160;
 g.clearRect(0,0,W,H);for(let i=0;i<3;i++){const X0=W*(.2+.3*i+.12*Math.sin(t/3000+i*2))+(mx-.5)*40*(i+1),Y=H*(.25+.2*Math.cos(t/4000+i))+(my-.5)*30,R=Math.max(W,H)*(.3+level*.25),c=g.createRadialGradient(X0,Y,0,X0,Y,R);
 c.addColorStop(0,`hsla(${+h-40+i*55},85%,60%,.45)`);c.addColorStop(1,"transparent");g.fillStyle=c;g.fillRect(0,0,W,H)}
-eq.clearRect(0,0,80,32);eq.fillStyle=getComputedStyle(document.body).color;for(let i=0;i<10;i++){const v=au.paused?2:Math.max(2,bins[i*2]/8);eq.fillRect(i*8,32-v,5,v)}
 if(!calm)requestAnimationFrame(frame)}requestAnimationFrame(frame);
-function burst(e,ch){if(calm)return;for(let i=0;i<14;i++){const s=document.createElement("span");s.className="bit";s.textContent=ch;s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);
+function burst(e,ch){if(calm)return;for(let i=0;i<14;i++){const s=document.createElement("span");s.className="bit";s.setAttribute("aria-hidden","true");s.textContent=ch;s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);
 s.animate([{},{transform:`translate(${Math.random()*240-120}px,${-Math.random()*220}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900}).onfinish=()=>s.remove()}}
 // playground
 const L=()=>lang=="fa"?{nav:"زمین بازی",title:"با مهارت‌هام بازی کن",term:"ترمینال (help رو بنویس)",chat:"از من بپرس",hi:"سلام! یه سؤال انتخاب کن 👋",qa:[["چی کار می‌کنی؟","طراحی UI/UX و ساخت اپ با فلاتر."],["می‌تونیم همکاری کنیم؟","آره! برای پروژه فریلنس، همکاری و کارآموزی آماده‌ام."],["الان چی یاد می‌گیری؟","فلاتر، دارت و آلمانی."]],send:"پیام بفرست",like:"تشویق"}:{nav:"Playground",title:"Play with my skills",term:"Terminal (type help)",chat:"Ask me",hi:"Hi! Pick a question 👋",qa:[["What do you do?","UI/UX design and Flutter apps."],["Can we work together?","Yes! Open to freelance, collaboration and internships."],["What are you learning?","Flutter, Dart and German."]],send:"Send a message",like:"Cheer"};
 const bubble=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("#chat").append(p);$("#chat").scrollTop=1e5};
-const print=t=>{const o=$("#out");if(o){o.textContent+=t+"\n";o.scrollTop=1e5}};
+const print=t=>{const o=$("#out");if(o){if(o.textContent.length>30000)o.textContent=o.textContent.slice(-20000);o.textContent+=t+"\n";o.scrollTop=1e5}};
 const FS={"home":{"ali":{"about.txt":"Ali D. Shah — UI/UX Designer & Flutter Developer\nComputer Engineering student, Vali-e-Asr University of Rafsanjan\nBased in Kerman, Iran","skills.txt":"Figma 80%\nHTML 100%\nCSS 60%\nFlutter 80%\nDart 80%\nWordPress 60%\nGit/GitHub 70%\nFirebase 50%\nJavaScript 20%","contact.txt":"Email: suicidewithmeagain@gmail.com\nGitHub: github.com/GoldenTitab\nInstagram: @GoldenTitab.exe\nTelegram: @AuroraUXUI_Studio","projects":{},"Documents":{"journey.txt":"2022 Started programming (C, Java)\n2023 Web development\n2024 UI/UX with Figma\n2025 WordPress\n2026 Flutter & Dart\n2027 Goal: Product Designer"},"Pictures":{".secret":"You found it. Aurora is watching. 🌌"}}},"etc":{"hostname":"aurora-pc","os-release":'PRETTY_NAME="Aurora OS 26.04 LTS"\nNAME="Aurora"\nID=aurora'},"usr":{"bin":{}}};
 P.forEach(p=>FS.home.ali.projects[p.repo+".md"]="# "+p.repo+"\nCategory: "+p.cat+"\nTags: "+p.tags+"\nhttps://github.com/GoldenTitab/"+p.repo);
 let cwd=["home","ali"],hist=[],hi=0;
-const nodeAt=path=>path.reduce((n,k)=>n&&typeof n=="object"?n[k]:undefined,FS);
+const nodeAt=path=>path.reduce((n,k)=>n&&typeof n=="object"&&Object.hasOwn(n,k)?n[k]:undefined,FS);
+const badName=k=>!k||k=="__proto__"||k=="constructor"||k=="prototype";
 const resolve=p=>{if(!p||p=="~")return["home","ali"];let base=p.startsWith("/")?[]:p.startsWith("~/")?["home","ali"]: [...cwd];p.replace(/^~\//,"").split("/").filter(Boolean).forEach(k=>{if(k=="..")base.pop();else if(k!=".")base.push(k)});return base};
 const promptStr=()=>"ali@aurora-pc:~"+(cwd.length>2?"/"+cwd.slice(2).join("/"):"")+"$";
 function command(raw){const v=raw.trim();print(promptStr()+" "+v);if(!v)return;hist.push(v);hi=hist.length;
+if(hist.length>100)hist.shift();hi=hist.length;
 const parts=v.match(/"([^"]*)"|'([^']*)'|\S+/g)?.map(s=>s.replace(/^["']|["']$/g,""))||[];const c=parts[0].toLowerCase(),args=parts.slice(1),a=args.join(" ");
 const dir=nodeAt(cwd);
 const C={
 help:()=>print("Available commands:\n  ls [-la] [dir]   cd <dir>   pwd   cat <file>   tree   find <name>\n  touch <file>   mkdir <dir>   rm <name>   echo <text> [> file]\n  whoami   hostname   uname [-a]   date   history   clear   exit\n  about   skills   projects   open <1-5>   contact   socials   journey\n  neofetch   banner   music   theme   lang   party   hire   sudo   man <cmd>\n  grep <text> <file>   wc <file>   head <file>   env   id   uptime   version"),
-ls:()=>{const t=args.find(x=>!x.startsWith("-"));const n=t?nodeAt(resolve(t)):dir;if(!n||typeof n!="object")return print("ls: cannot access '"+(t||"")+"': No such directory");const ks=Object.keys(n).filter(k=>args.some(x=>x.includes("a"))||!k.startsWith("."));print(args.some(x=>x.includes("l"))?ks.map(k=>(typeof n[k]=="object"?"drwxr-xr-x":"-rw-r--r--")+"  ali ali  "+k+(typeof n[k]=="object"?"/":"")).join("\n")||"(empty)":ks.map(k=>k+(typeof n[k]=="object"?"/":"")).join("  ")||"(empty)")},
+ls:()=>{const t=args.find(x=>!x.startsWith("-")),fl=args.filter(x=>x.startsWith("-")).join("");const n=t?nodeAt(resolve(t)):dir;if(!n||typeof n!="object")return print("ls: cannot access '"+(t||"")+"': No such directory");const ks=Object.keys(n).filter(k=>fl.includes("a")||!k.startsWith("."));print(fl.includes("l")?ks.map(k=>(typeof n[k]=="object"?"drwxr-xr-x":"-rw-r--r--")+"  ali ali  "+k+(typeof n[k]=="object"?"/":"")).join("\n")||"(empty)":ks.map(k=>k+(typeof n[k]=="object"?"/":"")).join("  ")||"(empty)")},
 cd:()=>{const p=resolve(a||"~");const n=nodeAt(p);if(n&&typeof n=="object")cwd=p;else print("cd: no such directory: "+a)},
 pwd:()=>print("/"+cwd.join("/")),
 cat:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n:"cat: "+a+": No such file")},
 tree:()=>{const walk=(n,pre)=>Object.keys(n).forEach((k,i,arr)=>{print(pre+(i==arr.length-1?"└── ":"├── ")+k+(typeof n[k]=="object"?"/":""));if(typeof n[k]=="object")walk(n[k],pre+(i==arr.length-1?"    ":"│   "))});print("."),walk(dir,"")},
 find:()=>{const hits=[];const walk=(n,p)=>Object.keys(n).forEach(k=>{if(k.toLowerCase().includes(a.toLowerCase()))hits.push(p+"/"+k);if(typeof n[k]=="object")walk(n[k],p+"/"+k)});walk(FS,"");print(hits.join("\n")||"no matches")},
-touch:()=>{if(!a)return print("touch: missing file name");dir[a.split("/").pop()]=""},
-mkdir:()=>{if(!a)return print("mkdir: missing name");dir[a.split("/").pop()]={}},
-rm:()=>{const k=a.replace(/^-rf?\s*/,"").split("/").pop();if(k in dir){delete dir[k];print("removed "+k)}else print("rm: cannot remove '"+a+"': No such file")},
-echo:()=>{const m=v.match(/^echo\s+(.*?)\s*>\s*(\S+)$/);if(m){dir[m[2].split("/").pop()]=m[1].replace(/^["']|["']$/g,"")}else print(a.replace(/\$USER/g,"ali").replace(/\$HOME/g,"/home/ali"))},
+touch:()=>{const k=a.split("/").pop();if(badName(k))return print("touch: invalid file name");if(typeof dir[k]=="object")return print("touch: "+k+": Is a directory");if(!Object.hasOwn(dir,k))dir[k]=""},
+mkdir:()=>{const k=a.split("/").pop();if(badName(k))return print("mkdir: invalid name");if(Object.hasOwn(dir,k))return print("mkdir: cannot create directory +k+: File exists");dir[k]={}},
+rm:()=>{const k=a.replace(/^-rf?\s*/,"").split("/").pop();if(!badName(k)&&Object.hasOwn(dir,k)){delete dir[k];print("removed "+k)}else print("rm: cannot remove '"+a+"': No such file")},
+echo:()=>{const m=v.match(/^echo\s+(.*?)\s*>\s*(\S+)$/);if(m){const k=m[2].split("/").pop();if(badName(k)||typeof dir[k]=="object")print("echo: "+k+": cannot write");else dir[k]=m[1].replace(/^["']|["']$/g,"")}else print(a.replace(/\$USER/g,"ali").replace(/\$HOME/g,"/home/ali"))},
 grep:()=>{const n=nodeAt(resolve(args[1]||""));if(typeof n!="string")return print("grep: file not found");print(n.split("\n").filter(l=>l.toLowerCase().includes((args[0]||"").toLowerCase())).join("\n")||"(no matches)")},
 wc:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n.split("\n").length+" lines  "+n.split(/\s+/).length+" words  "+n.length+" chars":"wc: file not found")},
 head:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n.split("\n").slice(0,5).join("\n"):"head: file not found")},
@@ -72,14 +73,14 @@ nano:()=>print("nano: not installed in simulation."),
 ping:()=>print("PING "+(a||"localhost")+": 64 bytes, time=0.42 ms (simulated)"),
 curl:()=>print("curl: simulated terminal has no network access."),
 };
-if(c=="!!"&&hist.length>1)return command(hist[hist.length-2]);
+if(c=="!!"){const prev=hist.slice(0,-1).reverse().find(h=>h!="!!");return prev?command(prev):print("bash: !!: event not found")}
 Object.hasOwn(C,c)?C[c]():print(c+": command not found. Type 'help'")}
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");reveal.unobserve(e.target)}}),{threshold:.05});
 function revealAll(){$$("section:not(.hero),.card,.arow,.tl,.tile,.gbox").forEach(el=>{el.classList.add("rv");reveal.observe(el)})}
 function enhance(){if(!$("#work")||$("#play-zone"))return revealAll();const t=L();
 $("#work").insertAdjacentHTML("afterend",`<section id="play-zone"><h2>${t.title}</h2><div class="play">
-${labHTML()}<div class="box"><h3>${t.term}</h3><pre id="out"></pre><input class="field ltr" id="cli" autocomplete="off" aria-label="Terminal"></div>
-<div class="box"><h3>${t.chat}</h3><div id="chat" aria-live="polite"></div><div class="row">${t.qa.map((q,i)=>`<button data-a="ask" data-i="${i}">${q[0]}</button>`).join("")}<a class="btn primary" href="#contact">${t.send}</a><button data-a="like">👏 ${t.like}</button></div></div></div></section>`);
+${labHTML()}<div class="box"><h3>${t.term}</h3><pre id="out" tabindex="0" role="log" aria-label="${t.term}"></pre><input class="field ltr" name="cli" id="cli" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="1000" aria-label="${t.term}"></div>
+<div class="box"><h3>${t.chat}</h3><div id="chat" aria-live="polite"></div><div class="row">${t.qa.map((q,i)=>`<button type="button" data-a="ask" data-i="${i}">${q[0]}</button>`).join("")}<a class="btn primary" href="#contact">${t.send}</a><button type="button" data-a="like"><span aria-hidden="true">👏</span> ${t.like}</button></div></div></div></section>`);
 bubble(t.hi);print("Welcome to Aurora OS 26.04 LTS (simulated terminal)");print("Type 'help' to see commands.");
 revealAll()}
 new MutationObserver(enhance).observe($("#main"),{childList:true});
@@ -91,13 +92,13 @@ if(a=="like")burst(e,"👏")});
 document.addEventListener("keydown",e=>{if(e.target.id!="cli")return;const el=e.target;
 if(e.key=="Enter"){command(el.value);el.value=""}
 else if(e.key=="ArrowUp"){e.preventDefault();if(hi>0)el.value=hist[--hi]||""}
-else if(e.key=="ArrowDown"){e.preventDefault();el.value=hi<hist.length-1?hist[++hi]:""}
+else if(e.key=="ArrowDown"){e.preventDefault();if(hi<hist.length-1)el.value=hist[++hi];else{hi=hist.length;el.value=""}}
 else if(e.key=="Tab"){e.preventDefault();const w=el.value.split(" ").pop();const opts=[...Object.keys(nodeAt(cwd)||{}),"help","ls","cd","cat","projects","skills","neofetch","clear"].filter(k=>k.startsWith(w));if(opts.length==1)el.value=el.value.slice(0,el.value.length-w.length)+opts[0];else if(opts.length>1)print(opts.join("  "))}});
 if(!calm&&matchMedia("(pointer:fine)").matches){document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*8}deg)`});
 document.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 // keyboard play: shortcuts, grid arrows, skills explorer, progress, easter egg
 const KEYS=l=>l=="fa"?[["1","درباره من"],["2","مهارت‌ها"],["3","کارها"],["4","زمین بازی"],["5","مسیر"],["6","تماس"],["/","جستجوی پروژه"],["M","موزیک"],["T","پوسته"],["L","زبان"],["← ↑ → ↓","حرکت بین پروژه‌ها"],["Enter","باز کردن"],["Ctrl+K","پالت دستورها"],["?","همین راهنما"]]:[["1","About"],["2","Skills"],["3","Projects"],["4","Playground"],["5","Journey"],["6","Contact"],["/","Search projects"],["M","Music"],["T","Theme"],["L","Language"],["← ↑ → ↓","Move between projects"],["Enter","Open"],["Ctrl+K","Command palette"],["?","This help"]];
-function help(){const d=$("#detail");d.innerHTML=`<h3>${lang=="fa"?"کلیدهای میانبر":"Keyboard shortcuts"}</h3><dl>${KEYS(lang).map(k=>`<dt><span class="kbd">${k[0]}</span></dt><dd>${k[1]}</dd>`).join("")}</dl><button data-close>${x.close}</button>`;d.showModal()}
+function help(){const d=$("#detail");d.setAttribute("aria-labelledby","detailTitle");d.innerHTML=`<h3 id="detailTitle">${lang=="fa"?"کلیدهای میانبر":"Keyboard shortcuts"}</h3><dl>${KEYS(lang).map(k=>`<dt><span class="kbd">${k[0]}</span></dt><dd>${k[1]}</dd>`).join("")}</dl><button type="button" data-close>${x.close}</button>`;d.showModal()}
 const SEC=["about","skills","work","play-zone","journey","contact"];let seq=[];
 document.addEventListener("keydown",e=>{const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName);
 if(e.key.startsWith("Arrow")&&t.closest?.(".card")){const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],c=t.closest(".card"),m=c.getBoundingClientRect(),cx=m.x+m.width/2,cy=m.y+m.height/2;let best,bd=1e9;
@@ -110,4 +111,4 @@ else if(k=="/"&&$("#s")){e.preventDefault();$("#work").scrollIntoView();$("#s").
 else if(k=="m")music();else if(k=="t")toggleTheme();else if(k=="l")toggleLang();else if(k=="?"||k=="؟")help()});
 document.addEventListener("click",e=>{const s=e.target.closest("[data-s]");if(!s)return;term=s.dataset.s;$("#s").value=term;filter="all";$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f=="all"));cards();
 const n=$$("#grid .card").length;toast(n?`${term}: ${n}`:(lang=="fa"?`${term}: هنوز پروژه عمومی نداره`:`${term}: no public project yet`));$("#work").scrollIntoView({behavior:calm?"auto":"smooth"})});
-addEventListener("scroll",()=>{$("#bar").style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+"%"},{passive:true});
+addEventListener("scroll",()=>{const m=document.documentElement.scrollHeight-innerHeight;$("#bar").style.width=(m>0?scrollY/m*100:0)+"%"},{passive:true});

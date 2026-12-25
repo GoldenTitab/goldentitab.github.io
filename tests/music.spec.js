@@ -17,7 +17,7 @@ test.beforeAll(() => {
 test.afterAll(() => { if (server) server.kill(); });
 
 const BASE = () => `http://localhost:${global.TEST_PORT}`;
-const MUSIC_URL = '**/audio/Odysseus_KLICKAUD.mp3';
+const MUSIC_URL = '**/audio/theme.mp3';
 
 function routeMusic(route) {
     route.fulfill({
@@ -72,7 +72,7 @@ test.describe('Music (Task 3)', () => {
 
     test('Enter without audio - no audio, state Off', async ({ page }) => {
         let musicRequested = false;
-        page.on('request', req => { if (req.url().includes('Odysseus_KLICKAUD.mp3')) musicRequested = true; });
+        page.on('request', req => { if (req.url().includes('audio/theme.mp3')) musicRequested = true; });
         await loadIndex(page);
         await enterGateSilent(page);
         await page.waitForTimeout(1000);

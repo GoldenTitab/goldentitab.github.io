@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /auroralist/
+Disallow: /aurora-name-alert/verify.html
+Disallow: /aurora-name-alert/recovery.html
 
 Sitemap: https://goldentitab.github.io/sitemap.xml

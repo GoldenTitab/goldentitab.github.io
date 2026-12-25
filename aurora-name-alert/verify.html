@@ -2,8 +2,10 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://nyc.cloud.appwrite.io; base-uri 'none'; form-action 'none'">
 <title>Aurora Name Alert — تأیید ایمیل / Email verification</title>
 <style>
   body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh;
@@ -27,6 +29,7 @@
   let lang = pickLang(location.search, navigator.language);
   const userId = params.get("userId") || "";
   const secret = params.get("secret") || "";
+  history.replaceState(null, "", location.pathname);
   let state = "working"; // working | ok | fail | missing | network
   function render() {
     const t = STRINGS[lang];

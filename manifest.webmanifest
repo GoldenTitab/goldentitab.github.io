@@ -3,13 +3,29 @@
   "short_name": "Ali D. Shah",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f3f4fb",
-  "theme_color": "#f3f4fb",
-  
+  "background_color": "#f5f4ff",
+  "theme_color": "#f5f4ff",
   "lang": "en",
   "dir": "ltr",
   "icons": [
-    { "src": "images/aurora-logo-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "images/aurora-logo-light-180.png", "sizes": "180x180", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "images/aurora-logo-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/aurora-logo-light-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/",
+  "scope": "/",
+  "description": "Portfolio of Ali D. Shah, UI/UX designer and Flutter developer.",
+  "categories": [
+    "portfolio",
+    "productivity"
   ]
 }

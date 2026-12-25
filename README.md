@@ -34,7 +34,7 @@ The journey told on the site starts with HTML, CSS and basic JavaScript, expands
 - **404 page** — bilingual not-found page (`404.html`) in the site's style.
 - **Responsive design** — layout adapts to mobile and desktop, with a bilingual (EN/FA) RTL interface.
 - **SEO** — per-page titles/meta descriptions, Open Graph image, JSON-LD `Person` schema, sitemap, robots.txt, web app manifest, favicons.
-- **Performance** — hero/project/about images as WebP with JPG fallback (`<picture>`), LCP image preloaded, lazy-loaded frames, no render-blocking beyond critical CSS/JS.
+- **Performance** — WebP images, LCP hero poster preloaded (responsive `srcset`), scroll frame sequences loaded progressively at low priority (sparse set first; full fill deferred to scroll/idle, skipped on Save-Data/2G), non-default fonts lazy-loaded.
 
 ## Tech Stack
 
@@ -44,11 +44,11 @@ The journey told on the site starts with HTML, CSS and basic JavaScript, expands
 | Languages | HTML5, CSS3, vanilla JavaScript (IIFE, no modules) |
 | Hosting | GitHub Pages (this repository, root) |
 | Interface | Bilingual interface (language toggle EN/FA, RTL for Persian) |
-| i18n | `data-i18n` / `data-i18n-attr` keys in `script.js` (135 keys per language) |
+| i18n | `window.T` keys in `content.js` (122 keys per language, EN/FA parity tested) |
 | Themes | light (`#f6eef2`) / dark (`#0a0a14`), stored as `aliTheme` |
-| Music | `audio/Odysseus_KLICKAUD.mp3` (cross-page resume, preload=none) |
+| Music | `audio/theme.mp3` (cross-page resume, preload=none) |
 | Contact form | Formspree (`FORMSPREE_ID`) with honeypot; `mailto:` fallback |
-| Images | WebP (`<picture>` with JPG fallback), `srcset`-ready, LCP preloaded |
+| Images | WebP; hero poster `srcset` + preload; frame sequences in `images/hero-seq` (180) and `images/psst-seq` (96) |
 | Favicons | `favicon.svg`, `aurora-logo-*-180.png`, `manifest.webmanifest`, `theme-color` |
 
 ## Getting Started
@@ -82,8 +82,9 @@ npm run test:playwright # browser smoke tests (gate, music, theme/lang, menu, he
 
 ```
 index.html / experience.html / world.html / 404.html   # Pages
-style.css, script.js                                    # Styles; interaction, i18n (EN/FA), music, gate
-images/, audio/                                         # Artwork (WebP + JPG fallback) and site music
+style.css, fun.css                                      # Styles
+content.js, data.js, pages.js, app.js, fun.js, extra.js # i18n, data, page builders, app, playground, gate/frames
+images/, audio/, fonts/                                 # Artwork, frame sequences, site music, Vazirmatn
 robots.txt, sitemap.xml, manifest.webmanifest           # SEO
 tests/                                                  # Playwright spec, i18n parity, link checker, axe scan, screenshot capturer
 package.json                                            # dev tooling (not required to run the site)
@@ -94,9 +95,9 @@ AUDIT-LOG.md, AUDIT-REPORT.md, CHANGELOG.md             # Full audit trail
 
 ## Decisions for Ali (review these)
 
-- **Unused files**: `logo.png` (481 KB), `profile.png` (2.1 MB), `aurora-logo.png`, `aurora-logo-light.png`, and `songs.json` are not referenced by the portfolio. Safe to delete if you no longer need them — say the word and I'll remove them.
+- **Unused file kept on purpose**: `aurora-name-alert/banner.jpg` is not referenced by any page in this repo; kept in case it is hotlinked/shared externally — delete it if not.
 - **Contact email**: `suicidewithmeagain@gmail.com` appears on every page and in the `mailto:` fallback. Consider a neutral professional address as a single source of truth (recommended, not applied).
-- **Music rights**: confirm you have the right to publish `audio/Odysseus_KLICKAUD.mp3`; add a credit/license line, or replace with a licensed track.
+- **Music rights**: confirm you have the right to publish `audio/theme.mp3`; add a credit/license line, or replace with a licensed track.
 - **Language strategy**: the site uses a client-side EN/FA toggle on a single set of URLs (no separate `/fa/` pages, no `hreflang`). This is simple and works well; let me know if you'd prefer language-specific URLs.
 
 ## Contributing

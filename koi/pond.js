@@ -20,6 +20,13 @@
   var tooltip = document.getElementById('tooltip');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function hex(c) { return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#888888'; }
+
   function level(count, thresholds) {
     if (count <= 0) return 0;
     if (count <= thresholds[0]) return 1;
@@ -29,7 +36,7 @@
   }
 
   function buildWeeks(days) {
-    var byDate = {};
+    var byDate = Object.create(null);
     days.forEach(function (d) { byDate[d.date] = d.count; });
     var dates = Object.keys(byDate).sort();
     var first = new Date(dates[0] + 'T00:00:00');
@@ -43,7 +50,8 @@
       for (var i = 0; i < 7; i++) {
         var day = new Date(cur);
         day.setDate(cur.getDate() + i);
-        var iso = day.toISOString().slice(0, 10);
+        var iso = day.getFullYear() + '-' + String(day.getMonth() + 1).padStart(2, '0')
+          + '-' + String(day.getDate()).padStart(2, '0');
         col.push({ date: iso, count: byDate[iso] || 0 });
       }
       columns.push(col);
@@ -96,12 +104,12 @@
       var y = run[0], x = run[1], w = run[2], rank = run[4], shade = run[5], orig = run[6];
       var fill, langAttr = '';
       if (rank !== null && rank < languages.length) {
-        fill = shadeHex(languages[rank].color, shade);
-        langAttr = ' class="patch" data-lang="' + languages[rank].name + '"';
+        fill = shadeHex(hex(languages[rank].color), shade);
+        langAttr = ' class="patch" data-lang="' + esc(languages[rank].name) + '"';
       } else if (rank !== null) {
-        fill = shadeHex(orig, shade);
+        fill = shadeHex(hex(orig), shade);
       } else {
-        fill = orig;
+        fill = hex(orig);
       }
       var x0 = x, x1 = x + w;
       for (var s = 0; s < slices.length; s++) {
@@ -155,12 +163,12 @@
     columns.forEach(function (col, ci) {
       col.forEach(function (cell, ri) {
         var lv = level(cell.count, t);
-        var fill = lv === 0 ? data.levels.empty : colors[lv - 1];
+        var fill = hex(lv === 0 ? data.levels.empty : colors[lv - 1]);
         tiles += '<rect class="tile" x="' + (GRID_X + ci * (CELL + GAP))
           + '" y="' + (GRID_Y + ri * (CELL + GAP))
           + '" width="' + CELL + '" height="' + CELL + '" rx="2" fill="' + fill
-          + '" stroke="' + data.levels.border + '" stroke-width="1"'
-          + ' data-date="' + cell.date + '" data-count="' + cell.count + '"/>';
+          + '" stroke="' + hex(data.levels.border) + '" stroke-width="1"'
+          + ' data-date="' + esc(cell.date) + '" data-count="' + (Number(cell.count) || 0) + '"/>';
       });
     });
     var months = '';
@@ -180,19 +188,19 @@
       + ambientSVG()
       + months + tiles
       + '<text x="18" y="352" font-size="11" fill="#7FB3D5" font-family="sans-serif">'
-      + data.total_contributions + ' contributions in the last year</text>'
+      + (Number(data.total_contributions) || 0) + ' contributions in the last year</text>'
       + '<g id="fx"></g>'
       + '<ellipse id="koiShadow" cx="0" cy="0" rx="120" ry="10" fill="#000000" opacity="0.22"/>'
       + '<g id="koi">' + fishMarkup(data.languages, sprite) + '</g>';
 
     var langLegend = document.getElementById('langLegend');
     langLegend.innerHTML = data.languages.map(function (l) {
-      return '<span class="item"><span class="dot" style="background:' + l.color + '"></span>'
-        + l.name + ' &middot; ' + Math.round(l.share * 100) + '%</span>';
+      return '<span class="item"><span class="dot" style="background:' + hex(l.color) + '"></span>'
+        + esc(l.name) + ' &middot; ' + Math.round((Number(l.share) || 0) * 100) + '%</span>';
     }).join('');
     var swatches = ['<span>Less</span>'];
     [data.levels.empty].concat(colors).forEach(function (c) {
-      swatches.push('<span class="swatch" style="background:' + c + '"></span>');
+      swatches.push('<span class="swatch" style="background:' + hex(c) + '"></span>');
     });
     swatches.push('<span>More</span>');
     document.getElementById('levelLegend').innerHTML = swatches.join('');
