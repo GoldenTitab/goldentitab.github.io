@@ -148,3 +148,14 @@ p{max-width:62ch}
 main{padding-inline:0}
 main>section:not(.hero):not(.intro),footer{padding-inline:clamp(var(--s2),4vw,72px)}
 @media(max-width:780px){main>section:not(.hero):not(.intro),footer{padding-inline:var(--s2)}}
+
+/* Content full-width too: minimal edge margins, no centered measure */
+:root{--edge:clamp(16px,2.5vw,40px)}
+header{padding-inline:var(--edge)}
+.hero-stick,.intro-stick{padding-inline:var(--edge)}
+main>section:not(.hero):not(.intro),footer{padding-inline:var(--edge)}
+p,.intro-copy .mute{max-width:none}
+.intro-copy{width:min(820px,94%);margin-inline-end:0;padding-inline-end:var(--edge)}
+.hero-copy,.hero p{max-width:none}
+.grid,.two,.about-spread,.mgrid,.play{width:100%}
+@media(max-width:780px){:root{--edge:16px}.intro-copy{width:100%;padding-inline:var(--edge)}}
