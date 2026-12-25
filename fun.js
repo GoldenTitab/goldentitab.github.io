@@ -19,8 +19,7 @@ if(!calm)requestAnimationFrame(frame)}requestAnimationFrame(frame);
 function burst(e,ch){if(calm)return;for(let i=0;i<14;i++){const s=document.createElement("span");s.className="bit";s.textContent=ch;s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);
 s.animate([{},{transform:`translate(${Math.random()*240-120}px,${-Math.random()*220}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900}).onfinish=()=>s.remove()}}
 // playground
-const L=()=>lang=="fa"?{nav:"زمین بازی",title:"با مهارت‌هام بازی کن",fix:"تعمیر کیبورد اشتباه",ph:"مثلا sghl رو تایپ کن",de:"کارت آلمانی: برای معنی بزن",term:"ترمینال (help رو بنویس)",chat:"از من بپرس",hi:"سلام! یه سؤال انتخاب کن 👋",qa:[["چی کار می‌کنی؟","طراحی UI/UX و ساخت اپ با فلاتر."],["می‌تونیم همکاری کنیم؟","آره! برای پروژه فریلنس، همکاری و کارآموزی آماده‌ام."],["الان چی یاد می‌گیری؟","فلاتر، دارت و آلمانی."]],send:"پیام بفرست",like:"تشویق"}:{nav:"Playground",title:"Play with my skills",fix:"Wrong keyboard fixer",ph:"Try typing sghl",de:"German card: tap for meaning",term:"Terminal (type help)",chat:"Ask me",hi:"Hi! Pick a question 👋",qa:[["What do you do?","UI/UX design and Flutter apps."],["Can we work together?","Yes! Open to freelance, collaboration and internships."],["What are you learning?","Flutter, Dart and German."]],send:"Send a message",like:"Cheer"};
-const EN="qwertyuiop[]asdfghjkl;'zxcvbnm,",FA="ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو";
+const L=()=>lang=="fa"?{nav:"زمین بازی",title:"با مهارت‌هام بازی کن",de:"کارت آلمانی: برای معنی بزن",term:"ترمینال (help رو بنویس)",chat:"از من بپرس",hi:"سلام! یه سؤال انتخاب کن 👋",qa:[["چی کار می‌کنی؟","طراحی UI/UX و ساخت اپ با فلاتر."],["می‌تونیم همکاری کنیم؟","آره! برای پروژه فریلنس، همکاری و کارآموزی آماده‌ام."],["الان چی یاد می‌گیری؟","فلاتر، دارت و آلمانی."]],send:"پیام بفرست",like:"تشویق"}:{nav:"Playground",title:"Play with my skills",de:"German card: tap for meaning",term:"Terminal (type help)",chat:"Ask me",hi:"Hi! Pick a question 👋",qa:[["What do you do?","UI/UX design and Flutter apps."],["Can we work together?","Yes! Open to freelance, collaboration and internships."],["What are you learning?","Flutter, Dart and German."]],send:"Send a message",like:"Cheer"};
 const DE=[["der Entwurf","design, draft","طرح"],["die Oberfläche","interface","رابط"],["lernen","to learn","یاد گرفتن"],["das Werkzeug","tool","ابزار"]];
 let card=0,flip=false;
 const bubble=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("#chat").append(p);$("#chat").scrollTop=1e5};
@@ -82,7 +81,7 @@ function revealAll(){$$("section:not(.hero),.card,.arow,.tl,.tile,.gbox").forEac
 function enhance(){if(!$("#work")||$("#play-zone"))return revealAll();const t=L();flip=false;
 $("#work").insertAdjacentHTML("afterend",`<section id="play-zone"><h2>${t.title}</h2><div class="play">
 ${labHTML()}<div class="box"><h3>${t.term}</h3><pre id="out"></pre><input class="field ltr" id="cli" autocomplete="off" aria-label="Terminal"></div>
-<div class="box"><h3>${t.fix}</h3><input class="field ltr" id="bad" placeholder="${t.ph}" aria-label="${t.fix}"><h2 id="good" dir="rtl" style="margin-top:14px;overflow-wrap:anywhere">…</h2><h3>${t.de}</h3><button data-a="card" id="de" lang="de">${DE[card][0]}</button></div>
+<div class="box"><h3>${t.de}</h3><button data-a="card" id="de" lang="de">${DE[card][0]}</button></div>
 <div class="box"><h3>${t.chat}</h3><div id="chat" aria-live="polite"></div><div class="row">${t.qa.map((q,i)=>`<button data-a="ask" data-i="${i}">${q[0]}</button>`).join("")}<a class="btn primary" href="#contact">${t.send}</a><button data-a="like">👏 ${t.like}</button></div></div></div></section>`);
 bubble(t.hi);print("Welcome to Aurora OS 26.04 LTS (simulated terminal)");print("Type 'help' to see commands.");
 revealAll()}
@@ -93,7 +92,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b
 if(a=="card"){if(flip)card=(card+1)%DE.length;flip=!flip;b.textContent=flip?DE[card][lang=="fa"?2:1]:DE[card][0]}
 if(a=="ask"){const q=L().qa[b.dataset.i];bubble(q[0],true);setTimeout(()=>bubble(q[1]),450)}
 if(a=="like")burst(e,"👏")});
-document.addEventListener("input",e=>{if(e.target.id=="bad")$("#good").textContent=[...e.target.value.toLowerCase()].map(c=>FA[EN.indexOf(c)]||c).join("")||"…"});
 document.addEventListener("keydown",e=>{if(e.target.id!="cli")return;const el=e.target;
 if(e.key=="Enter"){command(el.value);el.value=""}
 else if(e.key=="ArrowUp"){e.preventDefault();if(hi>0)el.value=hist[--hi]||""}
