@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Estedad:wght@100..900&family=Inter:wght@100..900&family=Poppins:wght@300;400;500;600;700;800&family=Shabnam:wght@400;500;700&display=swap");
 @font-face{font-family:V;src:url(fonts/vazir.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--h:160;--r:14px;--font:V,Tahoma,sans-serif;--glass-blur:14px;--glass-alpha:88%;--s1:.5rem;--s2:1rem;--s3:1.5rem;--s4:2.5rem;--b:2px;
 --bg:oklch(96.5% .02 95);--card:oklch(99% .01 95);--ink:oklch(21% .03 270);--mute:oklch(42% .03 270);--line:oklch(21% .03 270);
