@@ -179,3 +179,7 @@ p,.intro-copy .mute{max-width:none}
 
 /* Psst heading: Psst... line 1, keep scrolling line 2 */
 #iT{white-space:pre-line}
+
+/* Hi I'm Ali: paragraph closer to heading (no reserved 2-line height) */
+.intro-copy h2{min-height:0;margin-bottom:8px}
+.intro-copy .mute{margin-top:0}
