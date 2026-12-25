@@ -119,3 +119,14 @@ body{overflow-x:clip}
 .intro-copy{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(540px,88%);margin-inline-start:auto;padding-inline-end:max(var(--s3),calc((100vw - 1200px)/2 + var(--s2)))}
 .intro-copy h2{text-shadow:0 2px 24px rgb(0 0 0/.45)}
 @media(max-width:780px){.intro-copy{width:100%;justify-content:flex-end;padding:var(--s3) var(--s2) calc(var(--s3) + 76px)}.intro-stick::after{background:linear-gradient(0deg,color-mix(in oklab,var(--bg) 82%,transparent),transparent 62%)}}
+
+/* Hero + Psst: true full-viewport cover, no letterbox gaps.
+   The gaps were the sticky offset (top:76px) + reduced height
+   (100svh - 100px) left over from the old card layout, plus the
+   in-flow header strip above the hero. Panels now stick at top:0
+   at 100svh and the homepage header overlays the video. */
+body[data-page=index] header{position:fixed;inset-inline:0;background:color-mix(in oklab,var(--bg) 45%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:transparent}
+.hero-stick{min-height:100svh;border:0;padding-top:calc(var(--s4) + 64px)}
+@media(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-stick{top:0;height:100svh}}
+.intro-stick{top:0;height:100svh;border:0}
+@media(prefers-reduced-motion:reduce){.intro-stick{height:auto;min-height:100svh}}
