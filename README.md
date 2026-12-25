@@ -1,3 +1,13 @@
+# Ali D. Shah — Portfolio v5 (merged)
+Static site, no build step. Pages: `index.html`, `experience.html`, `world.html`, `404.html`; `koi/` and `auroralist/` are unchanged.
+- Text (EN/FA): `content.js` (original dictionary) and `X`/`X2` in `app.js`/`pages.js`; skills, timeline tags: `data.js`
+- Projects list: `P` in `app.js`; colors, spacing, borders: tokens at the top of `style.css`
+- Page builders: `pages.js`; interactions: `fun.js`; gate, menu, hero frames, stack, globe, music: `extra.js`
+- Music: the gate's Enter button starts it (browsers block sound before a click/tap); it resumes on other pages. Press `?` on the site for keyboard shortcuts.
+- `tests/` come from the original site and target the old markup; update them before running `npm test`.
+
+---
+# Original README
 # Ali D. Shah — Portfolio
 
 > Personal portfolio website for Ali D. Shah, UI/UX designer and Flutter developer, and Computer Engineering student: about, skills, projects, journey, world and contact, in a responsive, bilingual (EN/FA) static site inspired by unseen.co.

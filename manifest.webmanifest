@@ -3,9 +3,9 @@
   "short_name": "Ali D. Shah",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6eef2",
-  "theme_color": "#f6eef2",
-  "orientation": "portrait",
+  "background_color": "#f3f4fb",
+  "theme_color": "#f3f4fb",
+  
   "lang": "en",
   "dir": "ltr",
   "icons": [
