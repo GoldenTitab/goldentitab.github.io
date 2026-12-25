@@ -144,3 +144,7 @@ main>section:not(.hero):not(.intro){width:100%}
 footer{padding-block:var(--s3)}
 p{max-width:62ch}
 @media(max-width:780px){main,footer{padding-inline:var(--s2)}}
+/* keep hero/Psst edge-to-edge: padding lives on sections, not main */
+main{padding-inline:0}
+main>section:not(.hero):not(.intro),footer{padding-inline:clamp(var(--s2),4vw,72px)}
+@media(max-width:780px){main>section:not(.hero):not(.intro),footer{padding-inline:var(--s2)}}
