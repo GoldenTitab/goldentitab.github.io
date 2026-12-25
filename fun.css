@@ -159,3 +159,6 @@ p,.intro-copy .mute{max-width:none}
 .hero-copy,.hero p{max-width:none}
 .grid,.two,.about-spread,.mgrid,.play{width:100%}
 @media(max-width:780px){:root{--edge:16px}.intro-copy{width:100%;padding-inline:var(--edge)}}
+
+/* Hero sub: two lines, stops before mid-screen */
+.hero-in .hero-sub{max-width:min(36rem,92vw)}
