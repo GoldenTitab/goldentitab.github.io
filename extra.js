@@ -40,10 +40,22 @@ close_=()=>{m.hidden=true;$("#menuBtn").setAttribute("aria-expanded","false");do
 document.addEventListener("click",e=>{if(e.target.closest("#menuBtn"))open_();else if(e.target.closest("#mClose")||e.target.closest("#menu a"))close_()});
 document.addEventListener("keydown",e=>{if(m.hidden)return;if(e.key=="Escape")close_();if(e.key=="Tab"){const f=$$("#menu a,#menu button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}})}
 // ---- hero frames (scroll driven, as the original)
-function initHero(){heroOff?.();const hero=$(".hero"),fr=$$(".hero-frame"),cnt=$("#frameCount");if(!hero||!fr.length||!mq("(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference)"))return;
-let mx=0,my=0,tick=0;const upd=()=>{tick=0;const b=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;if(b.bottom<0||b.top>innerHeight)return;const p=tot>0?Math.min(Math.max(-b.top/tot,0),1):0,ix=Math.min(Math.floor(p*fr.length),fr.length-1);
-fr.forEach((f,i)=>{f.classList.toggle("is-active",i==ix);if(i==ix)f.style.transform=`scale(${1.03+p*.14}) translate3d(${-mx}px,${-p*24-my}px,0)`});cnt.textContent=String(Math.min(Math.floor(p*30),29)+1).padStart(2,"0")};
-const sch=()=>{if(!tick){tick=1;requestAnimationFrame(upd)}};addEventListener("scroll",sch,{passive:true});hero.addEventListener("pointermove",e=>{mx=(e.clientX/innerWidth-.5)*14;my=(e.clientY/innerHeight-.5)*10;sch()});heroOff=()=>removeEventListener("scroll",sch);upd()}
+function initHero(){heroOff?.();const hero=$(".hero"),cv=$("#heroCanvas"),cnt=$("#frameCount");if(!hero||!cv||!mq("(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference)"))return;
+const N=132,imgs=new Array(N),ctx=cv.getContext("2d",{alpha:false});let cur=0,tgt=0,shown=-1,raf=0,dead=false;
+const src=i=>"images/hero-seq/f"+String(i+1).padStart(3,"0")+".webp";
+const load=i=>{if(imgs[i])return;const im=new Image;im.decoding="async";im.onload=()=>{imgs[i]=im;if(i==0)cv.classList.add("on");draw(true)};im.src=src(i)};
+// progressive: every 8th first, then fill
+for(let i=0;i<N;i+=8)load(i);load(N-1);setTimeout(()=>{for(let i=0;i<N;i++)load(i)},600);
+const nearest=i=>{for(let d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null};
+function draw(force){const ix=Math.round(cur*(N-1));if(!force&&ix==shown)return;const im=nearest(ix);if(!im)return;shown=ix;
+const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+const sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;ctx.imageSmoothingQuality="high";ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+const upd=()=>{const b=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;tgt=tot>0?Math.min(Math.max(-b.top/tot,0),1):0;
+cnt.textContent=String(Math.min(Math.floor(tgt*30),29)+1).padStart(2,"0");if(!raf)raf=requestAnimationFrame(loop)};
+const loop=()=>{raf=0;if(dead)return;cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();if(cur!=tgt)raf=requestAnimationFrame(loop)};
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+heroOff=()=>{dead=true;removeEventListener("scroll",upd);removeEventListener("resize",upd)};upd()}
 // ---- project stack
 function stackRender(){const st=$("#projectStack");if(!st)return;const ids=$$("#grid .card").map(c=>+c.dataset.p);if(si>=ids.length)si=0;const pad=n=>String(n).padStart(2,"0");
 st.innerHTML=ids.map((n,i)=>{const p=P.find(q=>q.n==n);return `<a class="stack-card${i==si?" is-active":""}" href="${GH}/${p.repo}" target="_blank" rel="noopener noreferrer" aria-hidden="${i!=si}" tabindex="${i==si?0:-1}"><div class="pimg"><img src="images/project-${p.img}.webp" alt="${T["project"+n+"Alt"]}"></div><div class="pbody"><div><p class="tags" dir="ltr">${pad(n)} / ${D.meta[n-1]}</p><h3>${name(p)}</h3><p>${desc(p)}</p></div><div class="pfoot"><span class="tags" dir="ltr">${p.tags}</span><b>${T.projectOpenCta}</b></div></div></a>`}).join("")||`<p>${x.none}</p>`;
