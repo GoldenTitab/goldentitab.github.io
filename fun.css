@@ -32,7 +32,7 @@ section:not(.hero) h2::before{content:none}section[id]:not(.hero)>h2::before{con
 #gate.out{opacity:0;visibility:hidden}#gate p{margin-inline:auto}#gate h1{font-size:clamp(2rem,6vw,3.5rem)}
 .gstage{perspective:700px;height:130px;display:grid;place-items:center}
 .cube{position:relative;width:80px;height:80px;transform-style:preserve-3d;animation:spin 10s linear infinite}
-.cube span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:2rem;background:var(--acc);color:var(--on);border:var(--b) solid var(--line)}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);border:var(--b) solid var(--line);backface-visibility:hidden}.cube svg{width:46px;height:46px}.cube span:nth-child(4){background:#F7DF1E}
 .cube span:nth-child(1){transform:translateZ(40px)}.cube span:nth-child(2){transform:rotateY(90deg) translateZ(40px)}.cube span:nth-child(3){transform:rotateY(180deg) translateZ(40px)}
 .cube span:nth-child(4){transform:rotateY(-90deg) translateZ(40px)}.cube span:nth-child(5){transform:rotateX(90deg) translateZ(40px)}.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(40px)}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
