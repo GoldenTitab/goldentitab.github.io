@@ -124,7 +124,7 @@ body{overflow-x:clip}
    (100svh - 100px) left over from the old card layout, plus the
    in-flow header strip above the hero. Panels now stick at top:0
    at 100svh and the homepage header overlays the video. */
-body[data-page=index] header{position:fixed;inset-inline:0;background:color-mix(in oklab,var(--bg) 45%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:transparent}
+body[data-page=index] header{position:fixed;inset-inline:0;background:color-mix(in oklab,var(--bg) calc(var(--glass-alpha) - 43%),transparent);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-bottom-color:transparent}
 .hero-stick{min-height:100svh;border:0;padding-top:calc(var(--s4) + 64px)}
 @media(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference){.hero-stick{top:0;height:100svh}}
 .intro-stick{top:0;height:100svh;border:0}

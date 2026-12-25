@@ -5,13 +5,13 @@ const SOC=[["GitHub",GH],["X","https://x.com/GoldenTitabExe"],["Instagram","http
 const P=[["deutsch","Deutsch-Pronunciation","Web Design","HTML, CSS, JavaScript"],["aurora","Aurora","Flutter Dart Design","Flutter, Dart, Hive"],["music","First-App","Flutter Dart","Flutter, Dart, Firebase"],["luffy","Monkey-D.-Luffy","Web Design","HTML, CSS, JavaScript"],["gibberish","gibberish-decoder","Web Design","JavaScript, Chrome Extension"]].map((a,i)=>({n:i+1,img:a[0],repo:a[1],cat:a[2],tags:a[3]}));
 // Aurora first: the two featured cards
 [P[0],P[1]]=[P[1],P[0]];
-const X={en:{work:"Work",about:"About",journey:"Journey",contact:"Contact",lab:"Try the design live",hue:"Accent color",rad:"Corner radius",reset:"Reset",search:"Search projects",none:"No project matches. Try another word or filter.",copy:"Copy email",copied:"Email copied",sending:"Sending…",sent:"Message sent. Thank you!",fail:"Could not send. Your text is saved; email me instead.",mail:"Send by email",close:"Close",goal:"Goal",cmd:"Type a command or project name",th:"Change theme",ln:"فارسی",lv:["Strongest","Confident","Working knowledge","Learning"]},
-fa:{work:"کارها",about:"درباره من",journey:"مسیر",contact:"تماس",lab:"طراحی رو زنده تغییر بده",hue:"رنگ اصلی",rad:"گردی گوشه‌ها",reset:"بازنشانی",search:"جستجوی پروژه",none:"پروژه‌ای پیدا نشد. عبارت یا فیلتر دیگه‌ای رو امتحان کن.",copy:"کپی ایمیل",copied:"ایمیل کپی شد",sending:"در حال ارسال…",sent:"پیام ارسال شد. ممنون!",fail:"ارسال نشد. متنت ذخیره شده؛ می‌تونی ایمیل بزنی.",mail:"ارسال با ایمیل",close:"بستن",goal:"هدف",cmd:"دستور یا اسم پروژه رو بنویس",th:"تغییر پوسته",ln:"English",lv:["قوی‌ترین","مسلط","آشنایی کاربردی","در حال یادگیری"]}};
+const X={en:{work:"Work",about:"About",journey:"Journey",contact:"Contact",lab:"Try the design live",hue:"Accent color",rad:"Corner radius",font:"Font",blur:"Glass blur",alpha:"Glass transparency",reset:"Reset",search:"Search projects",none:"No project matches. Try another word or filter.",copy:"Copy email",copied:"Email copied",sending:"Sending…",sent:"Message sent. Thank you!",fail:"Could not send. Your text is saved; email me instead.",mail:"Send by email",close:"Close",goal:"Goal",cmd:"Type a command or project name",th:"Change theme",ln:"فارسی",lv:["Strongest","Confident","Working knowledge","Learning"]},
+fa:{work:"کارها",about:"درباره من",journey:"مسیر",contact:"تماس",lab:"طراحی رو زنده تغییر بده",hue:"رنگ اصلی",rad:"گردی گوشه‌ها",font:"فونت",blur:"محو شیشه‌ای",alpha:"شفافیت شیشه",reset:"بازنشانی",search:"جستجوی پروژه",none:"پروژه‌ای پیدا نشد. عبارت یا فیلتر دیگه‌ای رو امتحان کن.",copy:"کپی ایمیل",copied:"ایمیل کپی شد",sending:"در حال ارسال…",sent:"پیام ارسال شد. ممنون!",fail:"ارسال نشد. متنت ذخیره شده؛ می‌تونی ایمیل بزنی.",mail:"ارسال با ایمیل",close:"بستن",goal:"هدف",cmd:"دستور یا اسم پروژه رو بنویس",th:"تغییر پوسته",ln:"English",lv:["قوی‌ترین","مسلط","آشنایی کاربردی","در حال یادگیری"]}};
 let lang=store.get("aliLang")||((navigator.language||"").startsWith("fa")?"fa":"en"),filter="all",term="",T,x;
 const setTheme=t=>{document.documentElement.dataset.theme=t;store.set("aliTheme",t)};
 setTheme(store.get("aliTheme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
 const css=(k,v)=>{document.documentElement.style.setProperty(k,v)};
-let h=store.get("aliHue2")||160,r=store.get("aliRad")||18;css("--h",h);css("--r",r+"px");
+let h=store.get("aliHue2")||160,r=store.get("aliRad")||18,ft=store.get("aliFont")||"vazir",bl=store.get("aliBlur")??14,al=store.get("aliAlpha")??88;
 const toast=m=>{$("#toast").textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>$("#toast").textContent="",3000)};
 const copy=()=>navigator.clipboard.writeText(MAIL).then(()=>toast(x.copied),()=>toast(MAIL));
 const name=p=>T[`project${p.n}Name`],desc=p=>T[`project${p.n}Desc`];
@@ -40,10 +40,11 @@ function openPal(){if($("dialog[open]"))return;$("#q").value="";$("#q").classNam
 const run=i=>{const c=cmds[i];if(c){$("#pal").close();c[1]()}};
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(e.target.tagName=="DIALOG")return e.target.close();if(!t)return;const d=t.dataset;
 if(t.id=="lang")toggleLang();else if(t.id=="theme")toggleTheme();else if(t.id=="cmd")openPal();
-else if(t.id=="reset"){h=160;r=18;apply();$("#hue").value=h;$("#rad").value=r}
+else if(t.id=="reset"){h=160;r=18;ft="vazir";bl=14;al=88;apply();$("#hue").value=h;$("#rad").value=r;$("#font").value=ft;$("#blur").value=bl;$("#alpha").value=100-al}
 else if(d.f){filter=d.f;$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b==t));cards()}
 else if(d.p)open(d.p);else if("close" in d)$("#detail").close();else if("copy" in d)copy();else if(d.c)run(d.c)});
-function apply(){css("--h",h);css("--r",r+"px");store.set("aliHue2",h);store.set("aliRad",r)}
-document.addEventListener("input",e=>{const t=e.target;if(t.id=="hue"){h=t.value;apply()}if(t.id=="rad"){r=t.value;apply()}if(t.id=="s"){term=t.value;cards()}if(t.id=="q")palette(t.value)});
+const FONTS={vazir:"V,Tahoma,sans-serif",system:"system-ui,-apple-system,Segoe UI,Roboto,Tahoma,sans-serif",serif:"Georgia,Times New Roman,serif",mono:"ui-monospace,SFMono-Regular,Consolas,monospace"};
+function apply(){css("--h",h);css("--r",r+"px");css("--font",FONTS[ft]||FONTS.vazir);css("--glass-blur",bl+"px");css("--glass-alpha",al+"%");store.set("aliHue2",h);store.set("aliRad",r);store.set("aliFont",ft);store.set("aliBlur",bl);store.set("aliAlpha",al)}apply();
+document.addEventListener("input",e=>{const t=e.target;if(t.id=="hue"){h=t.value;apply()}if(t.id=="rad"){r=t.value;apply()}if(t.id=="font"){ft=t.value;apply()}if(t.id=="blur"){bl=t.value;apply()}if(t.id=="alpha"){al=100-t.value;apply()}if(t.id=="s"){term=t.value;cards()}if(t.id=="q")palette(t.value)});
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.code=="KeyK"){e.preventDefault();openPal()}if(e.key=="Enter"&&e.target.id=="q"){e.preventDefault();run(0)}});
 term="";render();if(location.hash)$(location.hash)?.scrollIntoView();
