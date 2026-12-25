@@ -106,7 +106,7 @@ const SEC=["about","skills","work","play-zone","journey","contact"];let seq=[];
 document.addEventListener("keydown",e=>{const t=e.target,typing=/INPUT|TEXTAREA|SELECT/.test(t.tagName);
 if(e.key.startsWith("Arrow")&&t.closest?.(".card")){const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key],c=t.closest(".card"),m=c.getBoundingClientRect(),cx=m.x+m.width/2,cy=m.y+m.height/2;let best,bd=1e9;
 $$("#grid .card").forEach(o=>{if(o==c)return;const b=o.getBoundingClientRect(),dx=b.x+b.width/2-cx,dy=b.y+b.height/2-cy;if(dx*v[0]+dy*v[1]>10){const d=v[0]?dx*dx+4*dy*dy:4*dx*dx+dy*dy;if(d<bd){bd=d;best=o}}});if(best){e.preventDefault();best.focus()}return}
-if(typing||e.ctrlKey||e.metaKey||e.altKey||$("dialog[open]")||$("#gate")||!$("#menu").hidden)return;
+if(typing||e.ctrlKey||e.metaKey||e.altKey||$("dialog[open]")||$("#gate"))return;
 seq=[...seq,e.key].slice(-8);if(seq.join()=="ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight"){burst({clientX:innerWidth/2,clientY:innerHeight/2},"🦄");toast(lang=="fa"?"کد مخفی پیدا شد! 🎉":"Secret code found! 🎉")}
 const k=e.key.toLowerCase();
 if(k>="1"&&k<="6")go(SEC[k-1]);

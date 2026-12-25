@@ -30,15 +30,6 @@ drag={x:e.clientX,y:e.clientY,t:now}};
 stage.onpointerup=stage.onpointercancel=()=>{if(!drag)return;drag=null;stage.classList.remove("dragging");idle=2.5;if(still)vx=vy=idle=0};
 const enter=a=>{if(g.dataset.d)return;g.dataset.d=1;cancelAnimationFrame(cubeRaf);wanted=a;ss.set("aliGate","1");sync();g.classList.add("out");document.body.style.overflow="";shell.forEach(e=>e.inert=false);if(a)play();setTimeout(()=>g.remove(),650)};
 $("#gIn").onclick=()=>enter(true);$("#gOff").onclick=()=>enter(false);g.addEventListener("keydown",e=>{if(e.key=="Escape")enter(false)});$("#gIn").focus({preventScroll:true})}
-// ---- fullscreen menu
-function initMenu(){const m=$("#menu"),it=[["top",T.navIndex],["about",T.aboutLabel],["skills",T.skillsLabel],["work",T.navProjects],["play-zone",X2[lang].play],["",T.navJourney,"experience.html"],["",T.navWorld,"world.html"],["contact",T.navContact]];
-m.innerHTML=`<button id="mClose" aria-label="${T.menuCloseLabel}">✕</button><div class="mgrid"><ol>${it.map((v,i)=>`<li><a href="${v[2]||A("#"+v[0])}"><span class="pill">0${i+1}</span>${v[1]}</a></li>`).join("")}</ol><div><p class="pill" dir="ltr">Ali D. Shah</p><p>${T.heroSub}</p><p class="mute">${T.contactLocationValue}</p></div></div><div class="row"><a href="mailto:${MAIL}" dir="ltr">${MAIL}</a>${links()}</div>`;
-$("#menuBtn").setAttribute("aria-label",T.menuOpenLabel);$("#skip").textContent=T.skipLink;$("#backToTop").setAttribute("aria-label",T.backToTopLabel);
-if(menuWired)return;menuWired=true;const shell=()=>$$("header,main,footer,#player"),
-open_=()=>{m.hidden=false;$("#menuBtn").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";shell().forEach(e=>e.inert=true);$("#mClose").focus()},
-close_=()=>{m.hidden=true;$("#menuBtn").setAttribute("aria-expanded","false");document.body.style.overflow="";shell().forEach(e=>e.inert=false);$("#menuBtn").focus({preventScroll:true})};
-document.addEventListener("click",e=>{if(e.target.closest("#menuBtn"))open_();else if(e.target.closest("#mClose")||e.target.closest("#menu a"))close_()});
-document.addEventListener("keydown",e=>{if(m.hidden)return;if(e.key=="Escape")close_();if(e.key=="Tab"){const f=$$("#menu a,#menu button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}})}
 // ---- hero frames (scroll driven, as the original)
 function initHero(){heroOff?.();const hero=$(".hero"),cv=$("#heroCanvas"),cnt=$("#frameCount");if(!hero||!cv||!mq("(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference)"))return;
 const N=180,imgs=new Array(N),ctx=cv.getContext("2d",{alpha:false});let cur=0,tgt=0,shown=-1,raf=0,dead=false;
@@ -82,7 +73,7 @@ addEventListener("resize",()=>{resize();draw()});resize();draw();if(!still)loop(
 // ---- back to top + header hides while scrolling down
 const btt=$("#backToTop");let ly=0;addEventListener("scroll",()=>{const y=scrollY;$("header").classList.toggle("nav-hidden",y>ly&&y>200);btt.classList.toggle("show",y>600);ly=y},{passive:true});
 btt.onclick=()=>scrollTo({top:0,behavior:mq("(prefers-reduced-motion:reduce)")?"auto":"smooth"});
-function initPage(){initMenu();initHero();stackRender();initGlobe();if(!gateDone){gateDone=true;initGate()}}
+function initPage(){initHero();stackRender();initGlobe();if(!gateDone){gateDone=true;initGate()}}
 new MutationObserver(()=>initPage()).observe($("#main"),{childList:true});initPage();
 
 // ---- scroll-driven intro: Ali looks up from laptop (frame sequence)

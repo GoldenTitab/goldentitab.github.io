@@ -39,7 +39,7 @@ $("#res").innerHTML=cmds.map((c,i)=>`<li><button data-c="${i}">${c[0]}</button><
 function openPal(){if($("dialog[open]"))return;$("#q").value="";$("#q").className="field";$("#q").placeholder=x.cmd;palette();$("#pal").showModal()}
 const run=i=>{const c=cmds[i];if(c){$("#pal").close();c[1]()}};
 document.addEventListener("click",e=>{const t=e.target.closest("button");if(e.target.tagName=="DIALOG")return e.target.close();if(!t)return;const d=t.dataset;
-if(t.id=="lang")toggleLang();else if(t.id=="theme")toggleTheme();else if(t.id=="cmd")openPal();
+if(t.id=="lang")toggleLang();else if(t.id=="theme")toggleTheme();
 else if(t.id=="reset"){h=160;r=18;ft="vazir";bl=14;al=88;apply();$("#hue").value=h;$("#rad").value=r;$("#font").value=ft;$("#blur").value=bl;$("#alpha").value=100-al}
 else if(d.f){filter=d.f;$$("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b==t));cards()}
 else if(d.p)open(d.p);else if("close" in d)$("#detail").close();else if("copy" in d)copy();else if(d.c)run(d.c)});
