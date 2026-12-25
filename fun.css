@@ -33,7 +33,7 @@ section:not(.hero) h2::before{content:none}section[id]:not(.hero)>h2::before{con
 .gstage{perspective:700px;width:190px;height:150px;display:grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .gstage.dragging{cursor:grabbing}
 .cube{position:relative;width:80px;height:80px;transform-style:preserve-3d;transform:rotateX(-22deg);will-change:transform;pointer-events:none}
-.cube span{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);border:var(--b) solid var(--line);backface-visibility:hidden}.cube svg{width:46px;height:46px}.cube span:nth-child(4){background:#F7DF1E}
+.cube span{position:absolute;inset:0;display:grid;place-items:center;background:var(--card);border:var(--b) solid var(--line);backface-visibility:hidden}.cube svg{width:46px;height:46px}
 .cube span:nth-child(1){transform:translateZ(40px)}.cube span:nth-child(2){transform:rotateY(90deg) translateZ(40px)}.cube span:nth-child(3){transform:rotateY(180deg) translateZ(40px)}
 .cube span:nth-child(4){transform:rotateY(-90deg) translateZ(40px)}.cube span:nth-child(5){transform:rotateX(90deg) translateZ(40px)}.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(40px)}
 /* hero */
