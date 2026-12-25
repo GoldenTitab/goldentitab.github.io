@@ -162,3 +162,14 @@ p,.intro-copy .mute{max-width:none}
 
 /* Hero sub: two lines, stops before mid-screen */
 .hero-in .hero-sub{max-width:min(36rem,92vw)}
+
+/* Psst copy: right + higher, clear of Ali's face in every frame.
+   Face sits left-of-center (x~35-55%) and grows toward camera;
+   copy is a narrow column anchored top-right (x>62%) instead of
+   the old wide centered block that reached over his face. */
+.intro-copy{width:min(480px,36vw);margin-left:auto;margin-inline-start:auto;justify-content:flex-start;padding-top:clamp(104px,17vh,168px)}
+[dir=rtl] .intro-copy{margin-left:auto;margin-right:0}
+.intro-stick::after{background:linear-gradient(270deg,color-mix(in oklab,var(--bg) 78%,transparent),transparent 55%)}
+[dir=rtl] .intro-stick::after{background:linear-gradient(270deg,color-mix(in oklab,var(--bg) 78%,transparent),transparent 55%)}
+.intro-copy .mute{max-width:42ch}
+@media(max-width:780px){.intro-copy{width:100%;justify-content:flex-end;padding-top:var(--s3)}}
