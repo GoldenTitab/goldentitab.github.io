@@ -137,3 +137,10 @@ body[data-page=index] header{position:fixed;inset-inline:0;background:color-mix(
 .intro-copy h2{text-wrap:balance}
 .intro-copy .mute{max-width:46ch}
 @media(max-width:780px){.intro-copy{width:100%;margin-inline-end:0}}
+
+/* All sections full-width like hero/Psst; text keeps readable measure */
+main,footer{max-width:none;margin:0;padding-inline:clamp(var(--s2),4vw,72px)}
+main>section:not(.hero):not(.intro){width:100%}
+footer{padding-block:var(--s3)}
+p{max-width:62ch}
+@media(max-width:780px){main,footer{padding-inline:var(--s2)}}
