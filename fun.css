@@ -91,3 +91,9 @@ section:not(.hero) h2::before{content:none}section[id]:not(.hero)>h2::before{con
 @media(max-width:780px){.intro{height:260vh}.intro-stick{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#ali{max-height:48svh}}
 @media(prefers-reduced-motion:reduce){.intro{height:auto}.intro-stick{position:relative;height:auto;min-height:70svh}#ali .star{animation:none}}
 .intro-copy .btn{margin-top:var(--s2)}
+
+/* Hero full-width edge-to-edge; other sections stay in centered container */
+body{overflow-x:clip}
+.hero{width:100vw;margin-inline:calc(50% - 50vw)}
+.hero-stick{border-inline:0;border-radius:0;box-shadow:none;margin-top:0;padding-inline:max(var(--s3),calc((100vw - 1200px)/2 + var(--s2)))}
+@media(max-width:780px){.hero-stick{padding-inline:var(--s2)}}
