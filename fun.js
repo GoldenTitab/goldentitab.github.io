@@ -19,21 +19,20 @@ if(!calm)requestAnimationFrame(frame)}requestAnimationFrame(frame);
 function burst(e,ch){if(calm)return;for(let i=0;i<14;i++){const s=document.createElement("span");s.className="bit";s.textContent=ch;s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.append(s);
 s.animate([{},{transform:`translate(${Math.random()*240-120}px,${-Math.random()*220}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900}).onfinish=()=>s.remove()}}
 // playground
-const L=()=>lang=="fa"?{nav:"زمین بازی",title:"با مهارت‌هام بازی کن",fl:"فلاتر و دارت: دکمه رو بزن",fix:"تعمیر کیبورد اشتباه",ph:"مثلا sghl رو تایپ کن",de:"کارت آلمانی: برای معنی بزن",term:"ترمینال (help رو بنویس)",chat:"از من بپرس",hi:"سلام! یه سؤال انتخاب کن 👋",qa:[["چی کار می‌کنی؟","طراحی UI/UX و ساخت اپ با فلاتر."],["می‌تونیم همکاری کنیم؟","آره! برای پروژه فریلنس، همکاری و کارآموزی آماده‌ام."],["الان چی یاد می‌گیری؟","فلاتر، دارت و آلمانی."]],send:"پیام بفرست",like:"تشویق"}:{nav:"Playground",title:"Play with my skills",fl:"Flutter & Dart: tap the button",fix:"Wrong keyboard fixer",ph:"Try typing sghl",de:"German card: tap for meaning",term:"Terminal (type help)",chat:"Ask me",hi:"Hi! Pick a question 👋",qa:[["What do you do?","UI/UX design and Flutter apps."],["Can we work together?","Yes! Open to freelance, collaboration and internships."],["What are you learning?","Flutter, Dart and German."]],send:"Send a message",like:"Cheer"};
+const L=()=>lang=="fa"?{nav:"زمین بازی",title:"با مهارت‌هام بازی کن",fix:"تعمیر کیبورد اشتباه",ph:"مثلا sghl رو تایپ کن",de:"کارت آلمانی: برای معنی بزن",term:"ترمینال (help رو بنویس)",chat:"از من بپرس",hi:"سلام! یه سؤال انتخاب کن 👋",qa:[["چی کار می‌کنی؟","طراحی UI/UX و ساخت اپ با فلاتر."],["می‌تونیم همکاری کنیم؟","آره! برای پروژه فریلنس، همکاری و کارآموزی آماده‌ام."],["الان چی یاد می‌گیری؟","فلاتر، دارت و آلمانی."]],send:"پیام بفرست",like:"تشویق"}:{nav:"Playground",title:"Play with my skills",fix:"Wrong keyboard fixer",ph:"Try typing sghl",de:"German card: tap for meaning",term:"Terminal (type help)",chat:"Ask me",hi:"Hi! Pick a question 👋",qa:[["What do you do?","UI/UX design and Flutter apps."],["Can we work together?","Yes! Open to freelance, collaboration and internships."],["What are you learning?","Flutter, Dart and German."]],send:"Send a message",like:"Cheer"};
 const EN="qwertyuiop[]asdfghjkl;'zxcvbnm,",FA="ضصثقفغعهخحجچشسیبلاتنمکگظطزرذدپو";
 const DE=[["der Entwurf","design, draft","طرح"],["die Oberfläche","interface","رابط"],["lernen","to learn","یاد گرفتن"],["das Werkzeug","tool","ابزار"]];
-let taps=0,card=0,flip=false;
+let card=0,flip=false;
 const bubble=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("#chat").append(p);$("#chat").scrollTop=1e5};
 const print=t=>{const o=$("#out");o.textContent+=t+"\n";o.scrollTop=1e5};
 function command(v){const [c,a]=v.trim().toLowerCase().split(" ");print("> "+v);
-const C={help:()=>print("skills, projects, open <1-8>, music, theme, party, hire, clear"),skills:()=>print("HTML, Figma, Flutter, Dart, Git, CSS, WordPress, Firebase, JavaScript"),projects:()=>P.forEach(p=>print(p.n+". "+name(p))),open:()=>P.some(p=>p.n==a)?open(a):print("open 1-8"),music,theme:toggleTheme,party:()=>burst({clientX:innerWidth/2,clientY:innerHeight/2},"🎉"),hire:()=>go("contact"),clear:()=>$("#out").textContent=""};
+const C={help:()=>print("skills, projects, open <1-5>, music, theme, party, hire, clear"),skills:()=>print("HTML, Figma, Flutter, Dart, Git, CSS, WordPress, Firebase, JavaScript"),projects:()=>P.forEach(p=>print(p.n+". "+name(p))),open:()=>P.some(p=>p.n==a)?open(a):print("open 1-5"),music,theme:toggleTheme,party:()=>burst({clientX:innerWidth/2,clientY:innerHeight/2},"🎉"),hire:()=>go("contact"),clear:()=>$("#out").textContent=""};
 Object.hasOwn(C,c)?C[c]():print("unknown command. try help")}
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");reveal.unobserve(e.target)}}),{threshold:.05});
 function revealAll(){$$("section:not(.hero),.card,.arow,.tl,.tile,.gbox").forEach(el=>{el.classList.add("rv");reveal.observe(el)})}
-function enhance(){if(!$("#work")||$("#play-zone"))return revealAll();const t=L();taps=0;flip=false;
+function enhance(){if(!$("#work")||$("#play-zone"))return revealAll();const t=L();flip=false;
 $("#work").insertAdjacentHTML("afterend",`<section id="play-zone"><h2>${t.title}</h2><div class="play">
-${labHTML()}<div class="box"><h3>${t.fl}</h3><div class="phone"><b id="count" style="font-size:3rem">0</b><button class="fab" data-a="tap" aria-label="+1">+</button></div><pre id="code">setState(() => count = 0);</pre></div>
-<div class="box"><h3>${t.term}</h3><pre id="out"></pre><input class="field ltr" id="cli" autocomplete="off" aria-label="Terminal"></div>
+${labHTML()}<div class="box"><h3>${t.term}</h3><pre id="out"></pre><input class="field ltr" id="cli" autocomplete="off" aria-label="Terminal"></div>
 <div class="box"><h3>${t.fix}</h3><input class="field ltr" id="bad" placeholder="${t.ph}" aria-label="${t.fix}"><h2 id="good" dir="rtl" style="margin-top:14px;overflow-wrap:anywhere">…</h2><h3>${t.de}</h3><button data-a="card" id="de" lang="de">${DE[card][0]}</button></div>
 <div class="box"><h3>${t.chat}</h3><div id="chat" aria-live="polite"></div><div class="row">${t.qa.map((q,i)=>`<button data-a="ask" data-i="${i}">${q[0]}</button>`).join("")}<a class="btn primary" href="#contact">${t.send}</a><button data-a="like">👏 ${t.like}</button></div></div></div></section>`);
 bubble(t.hi);
@@ -42,7 +41,6 @@ new MutationObserver(enhance).observe($("#main"),{childList:true});
 new MutationObserver(()=>$$("#grid .card").forEach(c=>c.classList.add("rv","in"))).observe($("#main"),{childList:true,subtree:true});
 enhance();
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
-if(a=="tap"){$("#count").textContent=++taps;$("#code").textContent=`setState(() => count = ${taps});`;if(taps%10==0)burst(e,"💙")}
 if(a=="card"){if(flip)card=(card+1)%DE.length;flip=!flip;b.textContent=flip?DE[card][lang=="fa"?2:1]:DE[card][0]}
 if(a=="ask"){const q=L().qa[b.dataset.i];bubble(q[0],true);setTimeout(()=>bubble(q[1]),450)}
 if(a=="like")burst(e,"👏")});
