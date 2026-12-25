@@ -18,6 +18,7 @@ function checkInternal(target) {
     }
 }
 
+const htmlFiles=fs.readdirSync(root).filter(f=>f.endsWith('.html'));
 for (const f of htmlFiles) {
     const content = fs.readFileSync(f, 'utf8');
     for (const m of content.matchAll(attrRegex)) {

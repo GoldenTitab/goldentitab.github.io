@@ -18,7 +18,7 @@ let server;
     const fallbackExe = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell';
     const launchOpts = fs.existsSync(fallbackExe) ? { executablePath: fallbackExe } : {};
     const browser = await chromium.launch(launchOpts);
-    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const context = await browser.newContext({ bypassCSP: true, viewport: { width: 1280, height: 900 } });
     const page = await context.newPage();
     const base = `http://localhost:${port}`;
 
@@ -28,6 +28,7 @@ let server;
     let totalViolations = 0;
     const results = [];
 
+    const pages = fs.readdirSync(root).filter(f=>f.endsWith('.html'));
     for (const pg of pages) {
         for (const theme of themes) {
             for (const lang of langs) {
