@@ -24,10 +24,59 @@ const EN="qwertyuiop[]asdfghjkl;'zxcvbnm,",FA="ضصثقفغعهخحجچشسیب�
 const DE=[["der Entwurf","design, draft","طرح"],["die Oberfläche","interface","رابط"],["lernen","to learn","یاد گرفتن"],["das Werkzeug","tool","ابزار"]];
 let card=0,flip=false;
 const bubble=(t,me)=>{const p=document.createElement("p");p.textContent=t;if(me)p.className="me";$("#chat").append(p);$("#chat").scrollTop=1e5};
-const print=t=>{const o=$("#out");o.textContent+=t+"\n";o.scrollTop=1e5};
-function command(v){const [c,a]=v.trim().toLowerCase().split(" ");print("> "+v);
-const C={help:()=>print("skills, projects, open <1-5>, music, theme, party, hire, clear"),skills:()=>print("HTML, Figma, Flutter, Dart, Git, CSS, WordPress, Firebase, JavaScript"),projects:()=>P.forEach(p=>print(p.n+". "+name(p))),open:()=>P.some(p=>p.n==a)?open(a):print("open 1-5"),music,theme:toggleTheme,party:()=>burst({clientX:innerWidth/2,clientY:innerHeight/2},"🎉"),hire:()=>go("contact"),clear:()=>$("#out").textContent=""};
-Object.hasOwn(C,c)?C[c]():print("unknown command. try help")}
+const print=t=>{const o=$("#out");if(o){o.textContent+=t+"\n";o.scrollTop=1e5}};
+const FS={"home":{"ali":{"about.txt":"Ali D. Shah — UI/UX Designer & Flutter Developer\nComputer Engineering student, Vali-e-Asr University of Rafsanjan\nBased in Kerman, Iran","skills.txt":"Figma 80%\nHTML 100%\nCSS 60%\nFlutter 80%\nDart 80%\nWordPress 60%\nGit/GitHub 70%\nFirebase 50%\nJavaScript 20%","contact.txt":"Email: suicidewithmeagain@gmail.com\nGitHub: github.com/GoldenTitab\nInstagram: @GoldenTitab.exe\nTelegram: @AuroraUXUI_Studio","projects":{},"Documents":{"journey.txt":"2022 Started programming (C, Java)\n2023 Web development\n2024 UI/UX with Figma\n2025 WordPress\n2026 Flutter & Dart\n2027 Goal: Product Designer"},"Pictures":{".secret":"You found it. Aurora is watching. 🌌"}}},"etc":{"hostname":"aurora-pc","os-release":'PRETTY_NAME="Aurora OS 26.04 LTS"\nNAME="Aurora"\nID=aurora'},"usr":{"bin":{}}};
+P.forEach(p=>FS.home.ali.projects[p.repo+".md"]="# "+p.repo+"\nCategory: "+p.cat+"\nTags: "+p.tags+"\nhttps://github.com/GoldenTitab/"+p.repo);
+let cwd=["home","ali"],hist=[],hi=0;
+const nodeAt=path=>path.reduce((n,k)=>n&&typeof n=="object"?n[k]:undefined,FS);
+const resolve=p=>{if(!p||p=="~")return["home","ali"];let base=p.startsWith("/")?[]:p.startsWith("~/")?["home","ali"]: [...cwd];p.replace(/^~\//,"").split("/").filter(Boolean).forEach(k=>{if(k=="..")base.pop();else if(k!=".")base.push(k)});return base};
+const promptStr=()=>"ali@aurora-pc:~"+(cwd.length>2?"/"+cwd.slice(2).join("/"):"")+"$";
+function command(raw){const v=raw.trim();print(promptStr()+" "+v);if(!v)return;hist.push(v);hi=hist.length;
+const parts=v.match(/"([^"]*)"|'([^']*)'|\S+/g)?.map(s=>s.replace(/^["']|["']$/g,""))||[];const c=parts[0].toLowerCase(),args=parts.slice(1),a=args.join(" ");
+const dir=nodeAt(cwd);
+const C={
+help:()=>print("Available commands:\n  ls [-la] [dir]   cd <dir>   pwd   cat <file>   tree   find <name>\n  touch <file>   mkdir <dir>   rm <name>   echo <text> [> file]\n  whoami   hostname   uname [-a]   date   history   clear   exit\n  about   skills   projects   open <1-5>   contact   socials   journey\n  neofetch   banner   music   theme   lang   party   hire   sudo   man <cmd>\n  grep <text> <file>   wc <file>   head <file>   env   id   uptime   version"),
+ls:()=>{const t=args.find(x=>!x.startsWith("-"));const n=t?nodeAt(resolve(t)):dir;if(!n||typeof n!="object")return print("ls: cannot access '"+(t||"")+"': No such directory");const ks=Object.keys(n).filter(k=>args.some(x=>x.includes("a"))||!k.startsWith("."));print(args.some(x=>x.includes("l"))?ks.map(k=>(typeof n[k]=="object"?"drwxr-xr-x":"-rw-r--r--")+"  ali ali  "+k+(typeof n[k]=="object"?"/":"")).join("\n")||"(empty)":ks.map(k=>k+(typeof n[k]=="object"?"/":"")).join("  ")||"(empty)")},
+cd:()=>{const p=resolve(a||"~");const n=nodeAt(p);if(n&&typeof n=="object")cwd=p;else print("cd: no such directory: "+a)},
+pwd:()=>print("/"+cwd.join("/")),
+cat:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n:"cat: "+a+": No such file")},
+tree:()=>{const walk=(n,pre)=>Object.keys(n).forEach((k,i,arr)=>{print(pre+(i==arr.length-1?"└── ":"├── ")+k+(typeof n[k]=="object"?"/":""));if(typeof n[k]=="object")walk(n[k],pre+(i==arr.length-1?"    ":"│   "))});print("."),walk(dir,"")},
+find:()=>{const hits=[];const walk=(n,p)=>Object.keys(n).forEach(k=>{if(k.toLowerCase().includes(a.toLowerCase()))hits.push(p+"/"+k);if(typeof n[k]=="object")walk(n[k],p+"/"+k)});walk(FS,"");print(hits.join("\n")||"no matches")},
+touch:()=>{if(!a)return print("touch: missing file name");dir[a.split("/").pop()]=""},
+mkdir:()=>{if(!a)return print("mkdir: missing name");dir[a.split("/").pop()]={}},
+rm:()=>{const k=a.replace(/^-rf?\s*/,"").split("/").pop();if(k in dir){delete dir[k];print("removed "+k)}else print("rm: cannot remove '"+a+"': No such file")},
+echo:()=>{const m=v.match(/^echo\s+(.*?)\s*>\s*(\S+)$/);if(m){dir[m[2].split("/").pop()]=m[1].replace(/^["']|["']$/g,"")}else print(a.replace(/\$USER/g,"ali").replace(/\$HOME/g,"/home/ali"))},
+grep:()=>{const n=nodeAt(resolve(args[1]||""));if(typeof n!="string")return print("grep: file not found");print(n.split("\n").filter(l=>l.toLowerCase().includes((args[0]||"").toLowerCase())).join("\n")||"(no matches)")},
+wc:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n.split("\n").length+" lines  "+n.split(/\s+/).length+" words  "+n.length+" chars":"wc: file not found")},
+head:()=>{const n=nodeAt(resolve(a));print(typeof n=="string"?n.split("\n").slice(0,5).join("\n"):"head: file not found")},
+whoami:()=>print("ali"),hostname:()=>print("aurora-pc"),id:()=>print("uid=1000(ali) gid=1000(ali) groups=1000(ali),27(sudo),100(users)"),
+uname:()=>print(args.includes("-a")?"Aurora aurora-pc 6.8.0-aurora x86_64 GNU/Linux":"Aurora"),
+date:()=>print(new Date().toString()),uptime:()=>print("up "+Math.floor(performance.now()/60000)+" min, load average: 0.42, 0.31, 0.27"),
+env:()=>print("USER=ali\nHOME=/home/ali\nSHELL=/bin/bash\nLANG="+(lang=="fa"?"fa_IR.UTF-8":"en_US.UTF-8")+"\nEDITOR=code"),
+history:()=>print(hist.map((h,i)=>"  "+(i+1)+"  "+h).join("\n")),
+clear:()=>$("#out").textContent="",
+exit:()=>print("logout\nThere is no escape. This is a portfolio. 😄"),
+about:()=>print(FS.home.ali["about.txt"]),skills:()=>print(FS.home.ali["skills.txt"]),
+contact:()=>print(FS.home.ali["contact.txt"]),socials:()=>print(FS.home.ali["contact.txt"]),
+journey:()=>print(FS.home.ali.Documents["journey.txt"]),
+projects:()=>P.forEach(p=>print(p.n+". "+name(p)+"  ["+p.tags+"]")),
+open:()=>P.some(p=>p.n==a)?open(a):print("open: usage open <1-5>"),
+neofetch:()=>print("        ▄▄▄▄▄▄        ali@aurora-pc\n      ▄████████▄      ─────────────\n     ███  ▄▄  ███     OS: Aurora OS 26.04 LTS\n     ███ ████ ███     Host: Portfolio\n      ▀████████▀      Shell: bash (simulated)\n        ▀▀▀▀▀▀        Theme: "+document.documentElement.dataset.theme+"\n                      Skills: Figma, Flutter, Dart"),
+banner:()=>print("  █████╗ ██╗     ██╗\n ██╔══██╗██║     ██║\n ███████║██║     ██║\n ██╔══██║██║     ██║\n ██║  ██║███████╗██║\n ╚═╝  ╚═╝╚══════╝╚═╝"),
+music,theme:toggleTheme,lang:toggleLang,
+party:()=>burst({clientX:innerWidth/2,clientY:innerHeight/2},"🎉"),
+hire:()=>go("contact"),
+sudo:()=>print(a?"[sudo] password for ali: \nNice try. Permission denied in the simulation. 🔒":"usage: sudo <command>"),
+man:()=>print(a?"No manual entry for "+a+" — try 'help'":"What manual page do you want?"),
+version:()=>print("Aurora Terminal 2.0 (simulated, no real shell)"),
+apt:()=>print("E: Could not open lock file — this is a simulated terminal."),
+vim:()=>print("vim: not installed. (You would never exit anyway.)"),
+nano:()=>print("nano: not installed in simulation."),
+ping:()=>print("PING "+(a||"localhost")+": 64 bytes, time=0.42 ms (simulated)"),
+curl:()=>print("curl: simulated terminal has no network access."),
+};
+if(c=="!!"&&hist.length>1)return command(hist[hist.length-2]);
+Object.hasOwn(C,c)?C[c]():print(c+": command not found. Type 'help'")}
 const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");reveal.unobserve(e.target)}}),{threshold:.05});
 function revealAll(){$$("section:not(.hero),.card,.arow,.tl,.tile,.gbox").forEach(el=>{el.classList.add("rv");reveal.observe(el)})}
 function enhance(){if(!$("#work")||$("#play-zone"))return revealAll();const t=L();flip=false;
@@ -35,7 +84,7 @@ $("#work").insertAdjacentHTML("afterend",`<section id="play-zone"><h2>${t.title}
 ${labHTML()}<div class="box"><h3>${t.term}</h3><pre id="out"></pre><input class="field ltr" id="cli" autocomplete="off" aria-label="Terminal"></div>
 <div class="box"><h3>${t.fix}</h3><input class="field ltr" id="bad" placeholder="${t.ph}" aria-label="${t.fix}"><h2 id="good" dir="rtl" style="margin-top:14px;overflow-wrap:anywhere">…</h2><h3>${t.de}</h3><button data-a="card" id="de" lang="de">${DE[card][0]}</button></div>
 <div class="box"><h3>${t.chat}</h3><div id="chat" aria-live="polite"></div><div class="row">${t.qa.map((q,i)=>`<button data-a="ask" data-i="${i}">${q[0]}</button>`).join("")}<a class="btn primary" href="#contact">${t.send}</a><button data-a="like">👏 ${t.like}</button></div></div></div></section>`);
-bubble(t.hi);
+bubble(t.hi);print("Welcome to Aurora OS 26.04 LTS (simulated terminal)");print("Type 'help' to see commands.");
 revealAll()}
 new MutationObserver(enhance).observe($("#main"),{childList:true});
 new MutationObserver(()=>$$("#grid .card").forEach(c=>c.classList.add("rv","in"))).observe($("#main"),{childList:true,subtree:true});
@@ -45,7 +94,11 @@ if(a=="card"){if(flip)card=(card+1)%DE.length;flip=!flip;b.textContent=flip?DE[c
 if(a=="ask"){const q=L().qa[b.dataset.i];bubble(q[0],true);setTimeout(()=>bubble(q[1]),450)}
 if(a=="like")burst(e,"👏")});
 document.addEventListener("input",e=>{if(e.target.id=="bad")$("#good").textContent=[...e.target.value.toLowerCase()].map(c=>FA[EN.indexOf(c)]||c).join("")||"…"});
-document.addEventListener("keydown",e=>{if(e.target.id=="cli"&&e.key=="Enter"){command(e.target.value);e.target.value=""}});
+document.addEventListener("keydown",e=>{if(e.target.id!="cli")return;const el=e.target;
+if(e.key=="Enter"){command(el.value);el.value=""}
+else if(e.key=="ArrowUp"){e.preventDefault();if(hi>0)el.value=hist[--hi]||""}
+else if(e.key=="ArrowDown"){e.preventDefault();el.value=hi<hist.length-1?hist[++hi]:""}
+else if(e.key=="Tab"){e.preventDefault();const w=el.value.split(" ").pop();const opts=[...Object.keys(nodeAt(cwd)||{}),"help","ls","cd","cat","projects","skills","neofetch","clear"].filter(k=>k.startsWith(w));if(opts.length==1)el.value=el.value.slice(0,el.value.length-w.length)+opts[0];else if(opts.length>1)print(opts.join("  "))}});
 if(!calm&&matchMedia("(pointer:fine)").matches){document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*8}deg)`});
 document.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 // keyboard play: shortcuts, grid arrows, skills explorer, progress, easter egg
