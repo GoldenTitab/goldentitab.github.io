@@ -41,7 +41,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#menuBtn"))open_();el
 document.addEventListener("keydown",e=>{if(m.hidden)return;if(e.key=="Escape")close_();if(e.key=="Tab"){const f=$$("#menu a,#menu button"),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}})}
 // ---- hero frames (scroll driven, as the original)
 function initHero(){heroOff?.();const hero=$(".hero"),cv=$("#heroCanvas"),cnt=$("#frameCount");if(!hero||!cv||!mq("(min-width:721px) and (pointer:fine) and (prefers-reduced-motion:no-preference)"))return;
-const N=132,imgs=new Array(N),ctx=cv.getContext("2d",{alpha:false});let cur=0,tgt=0,shown=-1,raf=0,dead=false;
+const N=180,imgs=new Array(N),ctx=cv.getContext("2d",{alpha:false});let cur=0,tgt=0,shown=-1,raf=0,dead=false;
 const src=i=>"images/hero-seq/f"+String(i+1).padStart(3,"0")+".webp";
 const load=i=>{if(imgs[i])return;const im=new Image;im.decoding="async";im.onload=()=>{imgs[i]=im;if(i==0)cv.classList.add("on");draw(true)};im.src=src(i)};
 // progressive: every 8th first, then fill
@@ -85,20 +85,18 @@ btt.onclick=()=>scrollTo({top:0,behavior:mq("(prefers-reduced-motion:reduce)")?"
 function initPage(){initMenu();initHero();stackRender();initGlobe();if(!gateDone){gateDone=true;initGate()}}
 new MutationObserver(()=>initPage()).observe($("#main"),{childList:true});initPage();
 
-// ---- scroll-driven intro: Ali takes off his hat
+// ---- scroll-driven intro: Ali looks up from laptop (frame sequence)
 let introOff;
-function initIntro(){introOff?.();const sec=$("#intro");if(!sec)return;const calm=mq("(prefers-reduced-motion:reduce)"),q=s=>sec.querySelector(s),hat=q("#hat"),arm=q("#arm"),pups=q("#pups"),brows=q("#brows"),lash=q("#lash"),mouth=q("#mouth"),stars=q("#stars"),lids=sec.querySelectorAll(".lid"),T0=q("#iT"),H0=q("#iH"),S0=q("#iS"),C0=q("#iC"),svg=q("#ali");
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,y=X2[lang];let p=calm?1:0,stage=-1,px=0,py=0,blinkT=0,vis=true,raf,off;
-const move=ev=>{px=(ev.clientX/innerWidth-.5)*2;py=(ev.clientY/innerHeight-.5)*2};addEventListener("pointermove",move);
-const poke=ev=>{blinkT=performance.now()+260;burst(ev,"🎩")};svg.addEventListener("click",poke);
-const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(sec);
-function paint(now){const t=now/220,e=ease(cl((p-.25)/.5)),open=ease(cl((p-.12)/.2)),sm=ease(cl((p-.6)/.3)),blink=now<blinkT||(now%4200<130)?.92:0,eo=cl(open*(1-blink));
-hat.setAttribute("transform",`translate(${130*e} ${-170*ease(cl(e*1.3))+(e>.99?Math.sin(t)*8:0)}) rotate(${26*e+(e>.99?Math.sin(t*.8)*5:0)} 200 110)`);
-lids.forEach(l=>l.style.transform=`scaleY(${1-eo})`);lash.style.opacity=eo<.5?1:0;brows.setAttribute("transform",`translate(0 ${-16*open})`);
-pups.setAttribute("transform",`translate(${px*5} ${py*4})`);mouth.setAttribute("d",`M172 256Q200 ${256+38*sm} 228 256`);
-stars.style.opacity=cl((e-.85)*7);const a=cl((p-.78)*6);arm.style.opacity=a;arm.setAttribute("transform",`rotate(${(1-a)*50+Math.sin(t*1.3)*9*a} 310 420)`);
-const st=p<.25?0:p<.7?1:2;if(st!=stage){stage=st;T0.textContent=y["s"+st];S0.style.opacity=C0.style.opacity=st==2?1:0;C0.style.pointerEvents=st==2?"auto":"none";H0.style.opacity=st==0?1:0}}
-function loop(now){if(vis){const b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;p=calm?1:cl(tot>0?-b.top/tot:1);paint(now)}raf=requestAnimationFrame(loop)}
-if(calm){paint(0)}else raf=requestAnimationFrame(loop);
-introOff=()=>{cancelAnimationFrame(raf);removeEventListener("pointermove",move);io.disconnect()}}
+function initIntro(){introOff?.();const sec=$("#intro");if(!sec)return;const calm=mq("(prefers-reduced-motion:reduce)"),q=s=>sec.querySelector(s),cv=q("#introCanvas"),T0=q("#iT"),H0=q("#iH"),S0=q("#iS"),C0=q("#iC"),y=X2[lang];
+const N=96,imgs=new Array(N),ctx=cv.getContext("2d",{alpha:false});let cur=calm?1:0,tgt=cur,shown=-1,stage=-1,raf=0,dead=false;
+const load=i=>{if(imgs[i])return;const im=new Image;im.decoding="async";im.onload=()=>{imgs[i]=im;if(i==0)cv.classList.add("on");draw(true)};im.src="images/psst-seq/f"+String(i+1).padStart(3,"0")+".webp"};
+for(let i=0;i<N;i+=6)load(i);load(N-1);setTimeout(()=>{for(let i=0;i<N;i++)load(i)},800);
+const nearest=i=>{for(let d=0;d<N;d++){if(imgs[i-d])return imgs[i-d];if(imgs[i+d])return imgs[i+d]}return null};
+function draw(force){const ix=Math.round(cur*(N-1));if(!force&&ix==shown)return;const im=nearest(ix);if(!im)return;shown=ix;const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(!W||!H)return;if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}const sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;ctx.imageSmoothingQuality="high";ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
+const upd=()=>{const b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;tgt=calm?1:(tot>0?Math.min(Math.max(-b.top/tot,0),1):0);
+const st=tgt<.3?0:tgt<.75?1:2;if(st!=stage){stage=st;T0.textContent=y["s"+st];S0.style.opacity=C0.style.opacity=st==2?1:0;C0.style.pointerEvents=st==2?"auto":"none";H0.style.opacity=st==0?1:0}
+if(!raf)raf=requestAnimationFrame(loop)};
+const loop=()=>{raf=0;if(dead)return;cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();if(cur!=tgt)raf=requestAnimationFrame(loop)};
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
+introOff=()=>{dead=true;removeEventListener("scroll",upd);removeEventListener("resize",upd)};upd()}
 const _ip=initPage;initPage=function(){_ip();initIntro()};initPage();
