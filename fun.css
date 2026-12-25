@@ -197,3 +197,8 @@ body[data-page=index] header{background:color-mix(in oklab,var(--bg) 78%,transpa
 body[data-page=index] nav a{color:var(--ink)}
 @media(max-width:780px){body[data-page=index] header{backdrop-filter:none;-webkit-backdrop-filter:none;background:color-mix(in oklab,var(--bg) 92%,transparent)}}
 [dir=rtl] h1{line-height:1.5}
+
+.case-img{width:100%;aspect-ratio:16/8;object-fit:cover;border:var(--b) solid var(--line);border-radius:var(--r);box-shadow:8px 8px 0 var(--sh);margin-bottom:var(--s3)}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.case-grid h2{font-size:1.4rem}.case-grid p{max-width:none}
+@media(max-width:900px){.case-grid{grid-template-columns:1fr}}
+.case-grid h2::before{content:none}

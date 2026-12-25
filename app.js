@@ -19,7 +19,7 @@ const name=p=>T[`project${p.n}Name`],desc=p=>T[`project${p.n}Desc`];
 const links=()=>SOC.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("");
 function cards(){if(!$("#grid"))return;const hay=p=>Object.values(window.T).map(d=>d[`project${p.n}Name`]+" "+d[`project${p.n}Desc`]).join(" ")+" "+p.tags+" "+p.repo;const list=P.filter(p=>(filter=="all"||p.cat.includes(filter))&&hay(p).toLowerCase().includes(term.toLowerCase()));
 $("#grid").innerHTML=list.map(p=>`<button type="button" class="card" data-p="${p.n}"><img src="images/project-${p.img}.webp" alt="" width="1200" height="600" loading="lazy" decoding="async"><div><span class="card-title">${name(p)}</span><p class="tags" dir="ltr">${p.tags}</p></div></button>`).join("")||`<p style="grid-column:1/-1">${x.none}</p>`}
-function open(n){const p=P.find(p=>p.n==n),d=$("#detail");if(!p)return;d.setAttribute("aria-labelledby","detailTitle");d.innerHTML=`<img src="images/project-${p.img}.webp" alt="${T[`project${p.n}Alt`]}" width="1200" height="600" decoding="async"><h3 id="detailTitle">${name(p)}</h3><p>${desc(p)}</p><p class="tags" dir="ltr">${p.tags}</p><div class="row" style="margin-top:16px"><a class="btn primary" target="_blank" rel="noopener noreferrer" href="${GH}/${p.repo}">${T.projectOpenCta}</a><button type="button" data-close>${x.close}</button></div>`;if(!d.open)d.showModal()}
+function open(n){const p=P.find(p=>p.n==n),d=$("#detail");if(!p)return;d.setAttribute("aria-labelledby","detailTitle");d.innerHTML=`<img src="images/project-${p.img}.webp" alt="${T[`project${p.n}Alt`]}" width="1200" height="600" decoding="async"><h3 id="detailTitle">${name(p)}</h3><p>${desc(p)}</p><p class="tags" dir="ltr">${p.tags}</p><div class="row" style="margin-top:16px"><a class="btn primary" href="case-${p.img}.html">${T.caseCta}</a><a class="btn" target="_blank" rel="noopener noreferrer" href="${GH}/${p.repo}">${T.projectOpenCta}</a><button type="button" data-close>${x.close}</button></div>`;if(!d.open)d.showModal()}
 function render(){T=window.T[lang];x=X[lang];const d=document.documentElement;d.lang=lang;d.dir=lang=="fa"?"rtl":"ltr";store.set("aliLang",lang);
 $("#lang").textContent=lang=="fa"?"EN":"فا";
 $("#skip").textContent=x.skip;if(PAGE=="404")$("#skip").href=location.href.split("#")[0]+"#main";
@@ -30,8 +30,8 @@ $("#play").setAttribute("aria-label",x.music);
 $("#backToTop").setAttribute("aria-label",x.top);
 $("#q").setAttribute("aria-label",x.cmd);$("#pal").setAttribute("aria-label",x.cmd);
 $("#detail").setAttribute("aria-label",T.projectsTitle);
-$("#nav").innerHTML=buildNav();document.title=T["pageTitle"+PTITLE[PAGE]];
-const md={index:T.heroSub,experience:T.journeySubtitle,world:T.worldSubtitle,"404":T.error404Desc}[PAGE];
+$("#nav").innerHTML=buildNav();document.title=PAGE=="case"?name(CASEP())+" — "+T.caseLabel+" — Ali D. Shah":T["pageTitle"+PTITLE[PAGE]];
+const md=PAGE=="case"?desc(CASEP()):{index:T.heroSub,experience:T.journeySubtitle,world:T.worldSubtitle,"404":T.error404Desc}[PAGE];
 const setMeta=(sel,v)=>document.querySelector(sel)?.setAttribute("content",v);
 setMeta('meta[name="description"]',md);setMeta('meta[property="og:title"]',document.title);
 setMeta('meta[property="og:description"]',md);setMeta('meta[name="twitter:title"]',document.title);
@@ -50,7 +50,7 @@ catch{s.innerHTML=`${x.fail} <a href="mailto:${MAIL}?body=${encodeURIComponent(d
 const seen=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&$$("#nav a").forEach(a=>a.classList.toggle("on",a.hash=="#"+e.target.id))),{rootMargin:"-40% 0px -55%"});$$("section").forEach(s=>seen.observe(s));render.seen?.disconnect();render.seen=seen}
 const toggleLang=()=>{lang=lang=="fa"?"en":"fa";render();$("#ann").textContent=T.langAnnounce},toggleTheme=()=>setTheme(document.documentElement.dataset.theme=="dark"?"light":"dark");
 let cmds=[];
-function palette(q=""){cmds=[...["work","about","journey","contact"].map(k=>[x[k],()=>go(k)]),[T.navJourney,()=>location.href="experience.html"],[T.navWorld,()=>location.href="world.html"],[x.th,toggleTheme],[x.ln,toggleLang],[x.copy,copy],...P.map(p=>[name(p),()=>open(p.n),Object.values(window.T).map(d=>d[`project${p.n}Name`]).join(" ")])].filter(c=>(c[0]+" "+(c[2]||"")).toLowerCase().includes(q.toLowerCase())).slice(0,7);
+function palette(q=""){cmds=[...["work","about","journey","contact"].map(k=>[x[k],()=>go(k)]),[T.navJourney,()=>location.href="experience.html"],[T.navWorld,()=>location.href="world.html"],[x.th,toggleTheme],[x.ln,toggleLang],[x.copy,copy],...P.map(p=>[name(p),()=>location.href=`case-${p.img}.html`,Object.values(window.T).map(d=>d[`project${p.n}Name`]).join(" ")])].filter(c=>(c[0]+" "+(c[2]||"")).toLowerCase().includes(q.toLowerCase())).slice(0,7);
 $("#res").innerHTML=cmds.map((c,i)=>`<li><button type="button" data-c="${i}">${c[0]}</button></li>`).join("")}
 function openPal(){if($("dialog[open]"))return;$("#q").value="";$("#q").className="field";$("#q").placeholder=x.cmd;$("#q").setAttribute("aria-label",x.cmd);palette();$("#pal").showModal();$("#q").focus()}
 const run=i=>{const c=cmds[i];if(c){$("#pal").close();c[1]()}};
