@@ -2,7 +2,6 @@
 const fs = require('fs');
 const path = require('path');
 const root = process.cwd();
-const htmlFiles = ['index.html', 'experience.html', 'world.html', '404.html'];
 
 const attrRegex = /(?:href|src)="([^"]+)"/g;
 let failures = 0;

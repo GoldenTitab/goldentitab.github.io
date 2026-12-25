@@ -99,17 +99,17 @@ for (const cfg of phoneConfigs) {
         await context.close();
     });
 
-    test(cfg.name + ' - world.html light EN', async ({ browser }) => {
+    test(cfg.name + ' - case-aurora.html light EN', async ({ browser }) => {
         const context = await browser.newContext({
             ...cfg.viewport,
             deviceScaleFactor: cfg.deviceScaleFactor,
             userAgent: 'Mozilla/5.0 (Linux; Android 10) AppleWebKit/537.36'
         });
         const page = await context.newPage();
-        await page.goto(BASE() + '/world.html', { waitUntil: 'domcontentloaded' });
+        await page.goto(BASE() + '/case-aurora.html', { waitUntil: 'domcontentloaded' });
         await dismissGate(page);
         await page.waitForTimeout(1000);
-        await checkAllImages(page, cfg.name + ' world EN');
+        await checkAllImages(page, cfg.name + ' case EN');
         await context.close();
     });
 }
@@ -131,17 +131,17 @@ test.describe('Images on iPhone (WebKit, Task 7)', () => {
         await context.close();
     });
 
-    test('iPhone 12 Pro - world.html light EN', async ({ browser }) => {
+    test('iPhone 12 Pro - case-aurora.html light EN', async ({ browser }) => {
         const context = await browser.newContext({
             ...iphone.viewport,
             deviceScaleFactor: iphone.deviceScaleFactor,
             userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15'
         });
         const page = await context.newPage();
-        await page.goto(BASE() + '/world.html', { waitUntil: 'domcontentloaded' });
+        await page.goto(BASE() + '/case-aurora.html', { waitUntil: 'domcontentloaded' });
         await dismissGate(page);
         await page.waitForTimeout(1000);
-        await checkAllImages(page, 'iPhone 12 Pro world EN');
+        await checkAllImages(page, 'iPhone 12 Pro case EN');
         await context.close();
     });
 });

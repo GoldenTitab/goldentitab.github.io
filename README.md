@@ -1,5 +1,5 @@
 # Ali D. Shah — Portfolio v5 (merged)
-Static site, no build step. Pages: `index.html`, `experience.html`, `world.html`, `404.html`; `koi/` and `auroralist/` are unchanged.
+Static site, no build step. Pages: `index.html`, `experience.html`, `case-*.html`, `404.html`; `koi/` and `auroralist/` are unchanged.
 - Text (EN/FA): `content.js` (original dictionary) and `X`/`X2` in `app.js`/`pages.js`; skills, timeline tags: `data.js`
 - Projects list: `P` in `app.js`; colors, spacing, borders: tokens at the top of `style.css`
 - Page builders: `pages.js`; interactions: `fun.js`; gate, menu, hero frames, stack, globe, music: `extra.js`
@@ -28,7 +28,7 @@ The journey told on the site starts with HTML, CSS and basic JavaScript, expands
 - **Skills** — the tools and technologies he uses: UI/UX (Figma, wireframing, prototyping, user flows, design thinking, usability testing), front-end (HTML5, CSS3, JavaScript, WordPress, responsive design), and mobile (Flutter and Dart). Skill percentages match the level scale (90+ Master, 70–89 Advanced, 50–69 Intermediate, below 50 Beginner).
 - **Projects** — selected work (8 cards), filter chips (All / Flutter / Web / Dart / Design), keyboard + touch + swipe support, RTL-safe.
 - **Journey** — a timeline from starting programming, through web development and UI/UX design, to learning WordPress and then Flutter and Dart (`experience.html`).
-- **World** — a draggable wireframe globe plus a tile gallery of every project (`world.html`).
+- **Case studies** — one page per project: problem, solution, result (`case-*.html`).
 - **Enter gate + music** — unseen-style entry screen (once per tab) with optional background music that resumes across pages.
 - **Contact** — a "Let's work together" section and a "Get in touch" form, with an availability note for freelance work, honeypot spam protection, and a `mailto:` fallback.
 - **404 page** — bilingual not-found page (`404.html`) in the site's style.
@@ -81,7 +81,7 @@ npm run test:playwright # browser smoke tests (gate, music, theme/lang, menu, he
 ## Project Structure
 
 ```
-index.html / experience.html / world.html / 404.html   # Pages
+index.html / experience.html / case-*.html / 404.html   # Pages
 style.css, fun.css                                      # Styles
 content.js, data.js, pages.js, app.js, fun.js, extra.js # i18n, data, page builders, app, playground, gate/frames
 images/, audio/, fonts/                                 # Artwork, frame sequences, site music, Vazirmatn

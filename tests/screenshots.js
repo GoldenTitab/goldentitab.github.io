@@ -9,7 +9,6 @@ const outDir = path.join(root, 'screenshots');
 fs.rmSync(outDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
 
-const pages = ['index.html', 'experience.html', 'world.html'];
 const themes = ['light', 'dark'];
 const langs = ['en', 'fa'];
 const widths = [320, 390, 768, 1024, 1440, 1920];

@@ -1,5 +1,5 @@
 const ss={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}},mq=q=>matchMedia(q).matches;
-let wanted=ss.get("aliMW")!=="0",si=0,heroOff,globeId,globeOff,gateDone=false,swiped=false,sx=null;
+let wanted=ss.get("aliMW")!=="0",si=0,heroOff,gateDone=false,swiped=false,sx=null;
 const slowNet=()=>{const c=navigator.connection;return!!(c&&(c.saveData||/2g/.test(c.effectiveType||"")))};
 let heroImgs,psstImgs; // frame caches survive re-init (language toggle / play-zone insert) so frames are never re-requested
 // ---- music: starts on entering the site (gate click), resumes across pages
@@ -64,21 +64,10 @@ if(!n)return;if(b.dataset.st)si=(si+ +b.dataset.st+n)%n;else si=+b.dataset.si;st
 document.addEventListener("keydown",e=>{const w=$(".stack-wrap");if(!w||!/^Arrow(Left|Right)$/.test(e.key)||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!(w.contains(document.activeElement)||w.matches(":hover")))return;const n=$$("#grid .card").length;if(!n)return;si=(si+((e.key=="ArrowRight")!=(lang=="fa")?1:-1)+n)%n;stackRender()});
 document.addEventListener("pointerdown",e=>{swiped=false;sx=e.target.closest("#projectStack")?e.clientX:null});
 document.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx,n=$$("#grid .card").length;sx=null;if(n&&Math.abs(dx)>50){si=(si+((dx<0)!=(lang=="fa")?1:-1)+n)%n;swiped=true;setTimeout(()=>swiped=false,400);stackRender()}});
-// ---- globe (ported from the original world page)
-function initGlobe(){globeOff?.();cancelAnimationFrame(globeId);const c=$("#globeCanvas");if(!c)return;const g=c.getContext("2d"),still=mq("(prefers-reduced-motion:reduce)");let rot=0,drag=false,lx=0,size=560;const DPR=Math.min(devicePixelRatio||1,mq("(pointer:coarse)")?1.5:2);
-const resize=()=>{const w=c.clientWidth||560;c.width=c.height=w*DPR;g.setTransform(DPR,0,0,DPR,0,0);size=w};
-function line(f,n,cx,cy,r){g.beginPath();let pen=false;for(let j=0;j<=64;j++){const [x,y,z]=f(j/64),xr=x*Math.cos(rot)+z*Math.sin(rot),zr=-x*Math.sin(rot)+z*Math.cos(rot);if(zr<-.15){pen=false;continue}g.globalAlpha=.25+.6*Math.max(zr,0);const px=cx+xr*r,py=cy+y*r;pen?g.lineTo(px,py):g.moveTo(px,py);pen=true}g.stroke()}
-function draw(){const cx=size/2,cy=size/2,r=size*.36,col=getComputedStyle(document.documentElement).getPropertyValue("--ink");g.clearRect(0,0,size,size);g.strokeStyle=col;g.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--pop");g.lineWidth=1.6;g.globalAlpha=.9;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke();
-for(let i=-3;i<=3;i++){const lat=i/4*Math.PI/2;line(t=>{const a=t*Math.PI*2;return[Math.cos(a)*Math.cos(lat),Math.sin(lat),Math.sin(a)*Math.cos(lat)]},0,cx,cy,r)}
-for(let i=0;i<12;i++)line(t=>{const b=t*Math.PI,a=i/12*Math.PI*2;return[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)]},0,cx,cy,r);
-g.globalAlpha=1;const mx=Math.cos(.9)*Math.cos(.35),my=Math.sin(.35),mz=Math.sin(.9)*Math.cos(.35),zr=-mx*Math.sin(rot)+mz*Math.cos(rot);if(zr>0){g.beginPath();g.arc(cx+(mx*Math.cos(rot)+mz*Math.sin(rot))*r,cy-my*r,8,0,7);g.fill()}}
-const loop=()=>{if(!c.isConnected)return;if(!drag&&!still)rot+=.0018;draw();globeId=requestAnimationFrame(loop)};
-c.onkeydown=e=>{if(e.key=="ArrowLeft"||e.key=="ArrowRight"){e.preventDefault();rot+=(e.key=="ArrowRight"?1:-1)*(lang=="fa"?-.12:.12);draw()}};c.onpointerdown=e=>{drag=true;lx=e.clientX;c.setPointerCapture(e.pointerId)};c.onpointermove=e=>{if(!drag)return;rot+=(e.clientX-lx)*.008;lx=e.clientX;draw()};c.onpointerup=c.onpointercancel=()=>drag=false;
-const onResize=()=>{resize();draw()};addEventListener("resize",onResize);globeOff=()=>{cancelAnimationFrame(globeId);removeEventListener("resize",onResize)};resize();draw();if(!still)loop()}
 // ---- back to top + header hides while scrolling down
 const btt=$("#backToTop");let ly=0;addEventListener("scroll",()=>{const y=scrollY;$("header").classList.toggle("nav-hidden",y>ly&&y>200);btt.classList.toggle("show",y>600);ly=y},{passive:true});
 btt.onclick=()=>{scrollTo({top:0,behavior:mq("(prefers-reduced-motion:reduce)")?"auto":"smooth"});$("#main").focus({preventScroll:true})};
-function initPage(){initHero();stackRender();initGlobe();if(!gateDone){gateDone=true;initGate()}}
+function initPage(){initHero();stackRender();if(!gateDone){gateDone=true;initGate()}}
 new MutationObserver(()=>initPage()).observe($("#main"),{childList:true});
 
 // ---- scroll-driven intro: Ali looks up from laptop (frame sequence)

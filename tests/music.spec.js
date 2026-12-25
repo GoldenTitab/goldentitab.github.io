@@ -101,7 +101,7 @@ test.describe('Music (Task 3)', () => {
         const saved2 = await page.evaluate(() => sessionStorage.getItem('auroraMusicWanted'));
         expect(saved2).toBe('1');
         await page.route(MUSIC_URL, routeMusic);
-        await page.goto(BASE() + '/world.html');
+        await page.goto(BASE() + '/case-aurora.html');
         await page.waitForTimeout(500);
         const gateStillRemoved2 = await page.evaluate(() => document.getElementById('gate') === null);
         expect(gateStillRemoved2).toBe(true);

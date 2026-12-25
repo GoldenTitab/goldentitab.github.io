@@ -22,7 +22,6 @@ let server;
     const page = await context.newPage();
     const base = `http://localhost:${port}`;
 
-    const pages = ['index.html', 'experience.html', 'world.html', '404.html'];
     const themes = ['light', 'dark'];
     const langs = ['en', 'fa'];
 

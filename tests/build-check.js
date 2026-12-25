@@ -8,7 +8,6 @@ const root = process.cwd();
 const requiredFiles = [
     'index.html',
     'experience.html',
-    'world.html',
     '404.html',
     'style.css',
     'fun.css',

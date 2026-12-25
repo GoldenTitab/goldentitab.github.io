@@ -58,11 +58,8 @@ section:not(.hero) h2::before{content:none}section[id]:not(.hero)>h2::before{con
 .pbody{padding:var(--s3);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s3)}.pfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--s1)}
 .stack-ctl{display:flex;align-items:center;justify-content:center;gap:var(--s3);margin:var(--s3) 0}
 .strip{display:flex;gap:var(--s1);overflow-x:auto;padding:4px 6px var(--s2)}.strip button{flex:none;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:start}
-/* journey, world */
+/* journey */
 .tl:focus-visible{outline-offset:6px}
-.globe{display:block;width:min(100%,560px);aspect-ratio:1;margin:auto;cursor:grab;touch-action:pan-y}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s3);margin-bottom:var(--s3)}
-.tile{display:block;background:var(--card);border:var(--b) solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none;box-shadow:6px 6px 0 var(--sh);transition:translate .15s}.tile:hover{translate:-2px -2px}.tile img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:var(--b) solid var(--line)}.tile span{display:block;padding:var(--s2)}
 #backToTop{position:fixed;inset-inline-start:14px;bottom:14px;z-index:7;opacity:0;pointer-events:none;transition:opacity .2s}#backToTop.show{opacity:1;pointer-events:auto}
 .play .lab{grid-column:1/-1}
 @media(max-width:780px){.about-spread{grid-template-columns:1fr}.stack-card.is-active{grid-template-columns:1fr}.pimg img{border-inline-end:0;border-bottom:var(--b) solid var(--line);min-height:0;aspect-ratio:16/10}
