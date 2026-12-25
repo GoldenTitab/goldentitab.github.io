@@ -176,3 +176,6 @@ p,.intro-copy .mute{max-width:none}
 /* Who I am: card full-width edge-to-edge, plain background (no photo) */
 #about{padding-inline:0}
 #about .about-spread{width:100%;border-inline:0;border-radius:0;padding-inline:var(--edge)}
+
+/* Psst heading: Psst... line 1, keep scrolling line 2 */
+#iT{white-space:pre-line}
