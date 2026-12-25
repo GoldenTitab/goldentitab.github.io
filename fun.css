@@ -199,3 +199,19 @@ body[data-page=index] nav a{color:var(--ink)}
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}.case-grid h2{font-size:1.4rem}.case-grid p{max-width:none}
 @media(max-width:900px){.case-grid{grid-template-columns:1fr}}
 .case-grid h2::before{content:none}
+
+/* case study polish: spacing, type scale, image crop */
+body[data-page=case] main{padding-inline:clamp(20px,4vw,56px)}
+body[data-page=case] .phead{padding:clamp(36px,6vw,64px) 0 8px;border-bottom:none}
+body[data-page=case] .phead h1{font-size:clamp(2.1rem,5vw,4rem);line-height:1.12;margin:18px 0 16px;max-width:20ch}
+body[data-page=case] .phead .mute{font-size:1.13rem;line-height:1.85;max-width:72ch}
+body[data-page=case] .phead .tags{display:inline-block;margin-top:18px;padding:7px 16px;border:var(--b) solid var(--line);border-radius:999px;background:color-mix(in oklab,var(--card) var(--glass-alpha),transparent);font-size:.92rem;font-weight:700}
+body[data-page=case] .case-sec{padding:28px 0 clamp(56px,8vw,88px);border-bottom:none}
+.case-img{aspect-ratio:21/9;max-height:540px;border-radius:20px;box-shadow:6px 6px 0 var(--sh);margin-bottom:28px}
+.case-grid{gap:20px}
+.case-grid .box{padding:28px;border-radius:20px}
+.case-grid h2{font-size:1.32rem;line-height:1.35;margin-bottom:12px}
+.case-grid p{font-size:1.02rem;line-height:1.88}
+body[data-page=case] .case-sec .row{margin-top:28px!important;gap:12px;flex-wrap:wrap}
+body[data-page=case] .case-sec .btn{padding:13px 22px}
+@media(max-width:700px){body[data-page=case] .phead{padding-top:32px}body[data-page=case] .phead h1{font-size:2rem}.case-img{aspect-ratio:4/3;border-radius:16px;margin-bottom:20px}.case-grid .box{padding:20px;border-radius:16px}body[data-page=case] .case-sec .btn{flex:1 1 auto;text-align:center;justify-content:center}}
