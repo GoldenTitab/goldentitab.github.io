@@ -1,10 +1,10 @@
 {
-  "name": "Ali D. Shah — Portfolio",
+  "name": "Ali D. Shah \u2014 Portfolio",
   "short_name": "Ali D. Shah",
-  "start_url": "/",
+  "start_url": ".",
   "display": "standalone",
-  "background_color": "#f5f4ff",
-  "theme_color": "#f5f4ff",
+  "background_color": "#f4f2fb",
+  "theme_color": "#f4f2fb",
   "lang": "en",
   "dir": "ltr",
   "icons": [
@@ -21,8 +21,8 @@
       "purpose": "any"
     }
   ],
-  "id": "/",
-  "scope": "/",
+  "id": ".",
+  "scope": ".",
   "description": "Portfolio of Ali D. Shah, UI/UX designer and Flutter developer.",
   "categories": [
     "portfolio",

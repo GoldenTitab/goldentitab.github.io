@@ -1,0 +1,62 @@
+# Ali D. Shah portfolio — Apache shared hosting (cPanel / LiteSpeed compatible)
+# On a custom domain this file provides the same security headers as _headers
+# (Netlify / Cloudflare Pages). GitHub Pages ignores both files; the CSP meta
+# tag in each page still applies there.
+
+DirectoryIndex index.html
+Options -Indexes
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+FileETag None
+
+# Custom 404 (path is from the domain root; adjust if installed in a subfolder)
+ErrorDocument 404 /404.html
+
+# Force HTTPS when the host terminates TLS (safe on shared hosting with SSL)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-39TX6m+KXDMhktfLTfX7zG0xkyq4sCN88qAYyXj/YIs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io; manifest-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header unset X-Powered-By
+  # Cache: HTML revalidates, fingerprinted-by-query assets and media cache long
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|woff2|webp|png|jpg|jpeg|svg|ico|mp3|webmanifest)$">
+    Header set Cache-Control "public, max-age=2592000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/manifest+json text/plain application/xml
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript application/json image/svg+xml application/manifest+json text/plain application/xml
+</IfModule>
+
+# Correct MIME types
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+  AddType audio/mpeg .mp3
+</IfModule>
+
+# Block sensitive / dev files if the whole repo is uploaded by mistake
+<FilesMatch "(^|\.)(env|git|htpasswd)|^(package(-lock)?\.json|server\.js|AUDIT-REPORT\.md)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 ^/(tests|node_modules|\.github)(/|$)

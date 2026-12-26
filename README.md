@@ -109,3 +109,23 @@ This is a personal portfolio. Corrections to a project description, a broken lin
 ## License
 
 No license file is present in this repository.
+
+## Moving to shared hosting + custom domain
+
+The portfolio is a static site with relative asset paths, so it can be uploaded
+as-is to Apache shared hosting (cPanel/LiteSpeed) or any static host:
+
+1. Upload the portfolio files (HTML/CSS/JS, `images/`, `audio/`, `fonts/`,
+   `manifest.webmanifest`, `robots.txt`, `sitemap.xml`, `.htaccess`, `_headers`)
+   to the domain root (`public_html`). Dev files (`tests/`, `node_modules/`,
+   `package*.json`, `server.js`) are not needed; `.htaccess` also blocks them
+   if uploaded by mistake.
+2. `.htaccess` provides HTTPS redirect, security headers (same CSP as the
+   page meta + `_headers`), compression, caching, MIME types and the custom
+   404. On Netlify/Cloudflare Pages, `_headers` does the same job.
+3. After the domain is live, replace `https://goldentitab.github.io` with the
+   new origin in canonical/OG/Twitter/JSON-LD tags, `sitemap.xml` and
+   `robots.txt` (one find-and-replace), then resubmit the sitemap in
+   Google Search Console.
+4. Verify response headers on the real host (e.g. `curl -I https://your-domain/`);
+   GitHub Pages ignores both `.htaccess` and `_headers`.

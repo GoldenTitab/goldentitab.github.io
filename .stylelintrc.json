@@ -20,6 +20,11 @@
     "color-function-notation": null,
     "value-keyword-case": null,
     "color-hex-length": null,
-    "property-no-vendor-prefix": null
+    "property-no-vendor-prefix": null,
+    "declaration-empty-line-before": null,
+    "function-url-quotes": null,
+    "hue-degree-notation": null,
+    "selector-attribute-quotes": null,
+    "selector-not-notation": null
   }
 }

@@ -53,7 +53,7 @@ const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),W=Math.
 if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
 const sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;ctx.imageSmoothingQuality="high";ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 const upd=()=>{const b=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;tgt=tot>0?Math.min(Math.max(-b.top/tot,0),1):0;
-cnt.textContent=String(Math.min(Math.floor(tgt*30),29)+1).padStart(2,"0");if(visible)want(Math.round(tgt*(N-1)));if(visible&&!raf)raf=requestAnimationFrame(loop)};
+cnt.textContent=String(Math.min(Math.floor(tgt*180),179)+1).padStart(3,"0");if(visible)want(Math.round(tgt*(N-1)));if(visible&&!raf)raf=requestAnimationFrame(loop)};
 let lt=0;const loop=now=>{raf=0;if(dead||!visible)return;const dt=Math.min(now-(lt||now),50);lt=now;cur+=(tgt-cur)*(1-Math.exp(-dt/120));if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();const hin=hero.querySelector(".hero-in");if(hin){const f=Math.min(Math.max((cur-.55)/.35,0),1);hin.style.opacity=1-f;hin.style.transform=`translateY(${-40*f}px)`}if(cur!=tgt)raf=requestAnimationFrame(loop)};
 let io=null;if(window.IntersectionObserver){io=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)upd()},{rootMargin:"50% 0px"});io.observe(hero)}else{visible=true}
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
