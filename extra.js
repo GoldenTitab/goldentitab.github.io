@@ -48,13 +48,13 @@ const step=slowNet()?24:12,near=slowNet()?0:10;
 const want=ix=>{for(let i=0;i<N;i+=step)load(i);load(N-1);for(let i=Math.max(0,ix-near);i<=Math.min(N-1,ix+near);i++)load(i);
 for(const k of cache.keys())if(k%step&&k!==N-1&&Math.abs(k-ix)>Math.max(near*3,step*2))cache.delete(k)};
 const nearest=i=>{for(let d=0;d<N;d++){if(cache.has(i-d))return cache.get(i-d);if(cache.has(i+d))return cache.get(i+d)}return lastValid};
-function draw(force){const ix=Math.round(cur*(N-1));if(!force&&ix==shown)return;const im=nearest(ix);if(!im)return;lastValid=im;shown=ix;cv.classList.add("on");
+function draw(force){const e=cur*cur*(3-2*cur),ix=Math.round(e*(N-1));if(!force&&ix==shown)return;const im=nearest(ix);if(!im)return;lastValid=im;shown=ix;cv.classList.add("on");
 const r=cv.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5),W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);if(!W||!H)return;
 if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
 const sc=Math.max(W/im.width,H/im.height),w=im.width*sc,h=im.height*sc;ctx.imageSmoothingQuality="high";ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 const upd=()=>{const b=hero.getBoundingClientRect(),tot=hero.offsetHeight-innerHeight;tgt=tot>0?Math.min(Math.max(-b.top/tot,0),1):0;
 cnt.textContent=String(Math.min(Math.floor(tgt*30),29)+1).padStart(2,"0");if(visible)want(Math.round(tgt*(N-1)));if(visible&&!raf)raf=requestAnimationFrame(loop)};
-const loop=()=>{raf=0;if(dead||!visible)return;cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();if(cur!=tgt)raf=requestAnimationFrame(loop)};
+let lt=0;const loop=now=>{raf=0;if(dead||!visible)return;const dt=Math.min(now-(lt||now),50);lt=now;cur+=(tgt-cur)*(1-Math.exp(-dt/120));if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();const hin=hero.querySelector(".hero-in");if(hin){const f=Math.min(Math.max((cur-.55)/.35,0),1);hin.style.opacity=1-f;hin.style.transform=`translateY(${-40*f}px)`}if(cur!=tgt)raf=requestAnimationFrame(loop)};
 let io=null;if(window.IntersectionObserver){io=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)upd()},{rootMargin:"50% 0px"});io.observe(hero)}else{visible=true}
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
 heroOff=()=>{dead=true;io?.disconnect();cancelAnimationFrame(raf);removeEventListener("scroll",upd);removeEventListener("resize",upd)};upd()}
@@ -89,7 +89,7 @@ function draw(force){const ix=Math.round(cur*(N-1));if(!force&&ix==shown)return;
 const upd=()=>{const b=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;tgt=calm?1:(tot>0?Math.min(Math.max(-b.top/tot,0),1):0);
 const st=tgt<.3?0:tgt<.75?1:2;if(st!=stage){stage=st;T0.textContent=y["s"+st];S0.style.opacity=C0.style.opacity=st==2?1:0;C0.style.pointerEvents=st==2?"auto":"none";C0.tabIndex=st==2?0:-1;if(st==2)C0.removeAttribute("aria-hidden");else C0.setAttribute("aria-hidden","true");H0.style.opacity=st==0?1:0}
 if(visible)want(Math.round(tgt*(N-1)));if(visible&&!raf)raf=requestAnimationFrame(loop)};
-const loop=()=>{raf=0;if(dead||!visible)return;cur+=(tgt-cur)*.18;if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();if(cur!=tgt)raf=requestAnimationFrame(loop)};
+let lt=0;const loop=now=>{raf=0;if(dead||!visible)return;const dt=Math.min(now-(lt||now),50);lt=now;cur+=calm?(tgt-cur):(tgt-cur)*(1-Math.exp(-dt/120));if(Math.abs(tgt-cur)<.0004)cur=tgt;draw();const win=(a,b)=>Math.min(Math.max((cur-a)/(b-a),0),1);H0.style.opacity=1-win(.18,.3);const fin=win(.72,.88);S0.style.opacity=C0.style.opacity=fin;S0.style.transform=C0.style.transform=`translateY(${24*(1-fin)}px)`;T0.style.transform=`translateY(${-18*win(.3,.75)}px)`;if(cur!=tgt)raf=requestAnimationFrame(loop)};
 let io=null;if(window.IntersectionObserver){io=new IntersectionObserver(es=>{visible=es.some(e=>e.isIntersecting);if(visible)upd()},{rootMargin:"50% 0px"});io.observe(sec)}else{visible=true}
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);
 introOff=()=>{dead=true;io?.disconnect();cancelAnimationFrame(raf);removeEventListener("scroll",upd);removeEventListener("resize",upd)};upd()}
