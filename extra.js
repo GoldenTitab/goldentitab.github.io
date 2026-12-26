@@ -34,8 +34,8 @@ const onRM=()=>{vx=vy=idle=0;if(rmq.matches){cancelAnimationFrame(cubeRaf);cubeR
 rmq.addEventListener?rmq.addEventListener("change",onRM):rmq.addListener(onRM);startCube();
 stage.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,t:performance.now()};vx=vy=0;idle=0;stage.setPointerCapture(e.pointerId);stage.classList.add("dragging");e.preventDefault()};
 stage.onpointermove=e=>{if(!drag)return;const now=performance.now(),dt=Math.max((now-drag.t)/1000,.001),dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-ry+=dx*.45;rx-=dy*.45;paintCube();
-vy=vy*.7+dx*.45/dt*.3;vx=vx*.7-dy*.45/dt*.3;
+ry-=dx*.45;rx-=dy*.45;paintCube();
+vy=vy*.7-dx*.45/dt*.3;vx=vx*.7-dy*.45/dt*.3;
 drag={x:e.clientX,y:e.clientY,t:now}};
 stage.onpointerup=stage.onpointercancel=()=>{if(!drag)return;drag=null;stage.classList.remove("dragging");if(rmq.matches){vx=vy=idle=0;paintCube()}else idle=2.5};
 const enter=a=>{if(g.dataset.d)return;g.dataset.d=1;cancelAnimationFrame(cubeRaf);wanted=a;ss.set("aliGate","1");sync();g.classList.add("out");document.body.style.overflow="";shell.forEach(e=>e.inert=false);if(a)play();setTimeout(()=>g.remove(),650)};
