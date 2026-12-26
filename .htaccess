@@ -23,7 +23,8 @@ ErrorDocument 404 /404.html
 
 # Security headers
 <IfModule mod_headers.c>
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-39TX6m+KXDMhktfLTfX7zG0xkyq4sCN88qAYyXj/YIs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io; manifest-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+  SetEnvIf Request_URI "^/(aurora-name-alert|auroralist|koi)/" portfolio_csp_skip=1
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-39TX6m+KXDMhktfLTfX7zG0xkyq4sCN88qAYyXj/YIs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io; manifest-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" env=!portfolio_csp_skip
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
@@ -34,7 +35,10 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(html)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\.(css|js|woff2|webp|png|jpg|jpeg|svg|ico|mp3|webmanifest)$">
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(woff2|webp|png|jpg|jpeg|svg|ico|mp3|webmanifest)$">
     Header set Cache-Control "public, max-age=2592000, immutable"
   </FilesMatch>
 </IfModule>

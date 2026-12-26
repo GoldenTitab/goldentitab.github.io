@@ -92,7 +92,7 @@ document.addEventListener("keydown",e=>{if(e.target.id!="cli")return;const el=e.
 if(e.key=="Enter"){command(el.value);el.value=""}
 else if(e.key=="ArrowUp"){e.preventDefault();if(hi>0)el.value=hist[--hi]||""}
 else if(e.key=="ArrowDown"){e.preventDefault();if(hi<hist.length-1)el.value=hist[++hi];else{hi=hist.length;el.value=""}}
-else if(e.key=="Tab"){e.preventDefault();const w=el.value.split(" ").pop();const opts=[...Object.keys(nodeAt(cwd)||{}),"help","ls","cd","cat","projects","skills","neofetch","clear"].filter(k=>k.startsWith(w));if(opts.length==1)el.value=el.value.slice(0,el.value.length-w.length)+opts[0];else if(opts.length>1)print(opts.join("  "))}});
+else if(e.key=="Escape"){el.blur()}else if(e.key=="Tab"&&!e.shiftKey){const w=el.value.split(" ").pop();const opts=w?[...Object.keys(nodeAt(cwd)||{}),"help","ls","cd","cat","projects","skills","neofetch","clear"].filter(k=>k.startsWith(w)):[];if(opts.length){e.preventDefault();if(opts.length==1)el.value=el.value.slice(0,el.value.length-w.length)+opts[0];else print(opts.join("  "))}}});
 if(!calm&&matchMedia("(pointer:fine)").matches){document.addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c)return;const b=c.getBoundingClientRect();c.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*8}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*8}deg)`});
 document.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""})}
 // keyboard play: shortcuts, grid arrows, skills explorer, progress, easter egg

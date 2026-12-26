@@ -34,7 +34,7 @@ let server;
             for (const lang of langs) {
                 await page.goto(base + '/' + pg, { waitUntil: 'domcontentloaded' });
                 await page.evaluate(({ t, l }) => {
-                    sessionStorage.setItem('aliGateSeen', '1');
+                    sessionStorage.setItem('aliGate', '1');
                     localStorage.setItem('aliTheme', t);
                     localStorage.setItem('aliLang', l);
                 }, { t: theme, l: lang });
