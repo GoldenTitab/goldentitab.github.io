@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://nyc.cloud.appwrite.io; base-uri 'none'; form-action 'none'">
-<title>Email verification — AuroraList</title>
+<title>Email verification — Vault</title>
 <style>
   body { font-family: system-ui, Tahoma, sans-serif; background: #0d1117; color: #e6edf3;
          display: flex; min-height: 100vh; margin: 0; align-items: center; justify-content: center; }
@@ -47,8 +47,8 @@
     setText('Verification failed', en, fa);
   }
   if (!userId || !secret) {
-    fail('This link is incomplete. Request a new verification email from the AuroraList app.',
-         'این لینک ناقصه. از تو اپ AuroraList دوباره درخواست ایمیل تأیید بده.');
+    fail('This link is incomplete. Request a new verification email from the Vault app.',
+         'این لینک ناقصه. از تو اپ Vault دوباره درخواست ایمیل تأیید بده.');
   } else {
     fetch(API + '/account/verification', {
       method: 'PUT',
@@ -58,8 +58,8 @@
       if (r.ok) {
         icon.textContent = '✓'; icon.className = 'spin ok';
         setText('Email verified',
-          'Now go back to the AuroraList app. If it still does not show as verified, close the app completely and reopen it.',
-          'حالا برگرد به اپ AuroraList. اگه هنوز تأییدشده نشون نداد، اپ رو یه بار کامل ببند و دوباره باز کن.');
+          'Now go back to the Vault app. If it still does not show as verified, close the app completely and reopen it.',
+          'حالا برگرد به اپ Vault. اگه هنوز تأییدشده نشون نداد، اپ رو یه بار کامل ببند و دوباره باز کن.');
       } else {
         const data = await r.json().catch(() => ({}));
         if (data.type === 'user_invalid_token') {

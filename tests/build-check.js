@@ -28,8 +28,8 @@ const requiredFiles = [
     'koi/pond.js',
     'koi/data.json',
     'koi/sprite.json',
-    'auroralist/reset.html',
-    'auroralist/verify.html'
+    'vault/reset.html',
+    'vault/verify.html'
 ];
 
 let missing = 0;

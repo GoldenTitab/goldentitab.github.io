@@ -23,7 +23,7 @@ ErrorDocument 404 /404.html
 
 # Security headers
 <IfModule mod_headers.c>
-  SetEnvIf Request_URI "^/(aurora-name-alert|auroralist|koi)/" portfolio_csp_skip=1
+  SetEnvIf Request_URI "^/(echo|vault|koi)/" portfolio_csp_skip=1
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-39TX6m+KXDMhktfLTfX7zG0xkyq4sCN88qAYyXj/YIs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io; manifest-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" env=!portfolio_csp_skip
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Content-Type-Options "nosniff"

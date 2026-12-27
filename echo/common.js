@@ -1,9 +1,9 @@
-// Aurora Name Alert — email verify/recovery pages (GitHub Pages).
+// Echo — email verify/recovery pages (GitHub Pages).
 // Hybrid architecture (2026-12-22): workers.dev is TLS-blocked from Iran,
 // Appwrite is reachable, so these static pages call the Appwrite
 // executions API directly from the browser. No secrets here: project and
 // function ids are public; userId/secret come from the email link query.
-const ANA = {
+const ECHO = {
   endpoint: "https://nyc.cloud.appwrite.io/v1",
   projectId: "6b2a72fa0018e1bfdaba",
   functionId: "aurora-name-alert",
@@ -49,12 +49,12 @@ function pickLang(search, navLang) {
 // One executions-API call shaped like the backend HTTP routes.
 async function callBackend(fetchImpl, { path, method = "POST", body = null }) {
   const res = await fetchImpl(
-    `${ANA.endpoint}/functions/${ANA.functionId}/executions`,
+    `${ECHO.endpoint}/functions/${ECHO.functionId}/executions`,
     {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "x-appwrite-project": ANA.projectId,
+        "x-appwrite-project": ECHO.projectId,
       },
       body: JSON.stringify({
         body: body == null ? "" : JSON.stringify(body),
@@ -88,5 +88,5 @@ async function resetPassword(fetchImpl, userId, secret, password) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { ANA, STRINGS, pickLang, callBackend, verifyEmail, resetPassword };
+  module.exports = { ECHO, STRINGS, pickLang, callBackend, verifyEmail, resetPassword };
 }
