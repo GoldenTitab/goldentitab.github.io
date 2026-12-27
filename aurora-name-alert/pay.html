@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Aurora Name Alert — پرداخت ریالی</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#0b1020;color:#eef2ff}
+main{max-width:26rem;width:92%;margin:1rem;padding:1.5rem;border-radius:1rem;background:#151b33}
+h1{font-size:1.2rem}.amt{font-size:1.6rem;font-weight:700}.card{font-size:1.15rem;letter-spacing:.05em;direction:ltr;text-align:center}
+button{background:#2563eb;color:#fff;border:0;border-radius:.7rem;padding:.7rem 1rem;cursor:pointer;width:100%;margin-top:.6rem}
+.copy{background:none;border:1px solid #3b4670;color:#aebadd;width:auto;padding:.3rem .8rem}
+.warn{color:#fbbf24;line-height:1.9}input{margin-top:.6rem}</style></head>
+<body><main>
+<h1>💳 پرداخت ریالی Aurora Name Alert</h1>
+<p>زمان باقی‌مانده: <b id="timer">…</b></p>
+<p>مبلغ قابل پرداخت (دقیقاً همین مبلغ):</p>
+<p class="amt"><span id="amount">…</span> تومان <button class="copy" id="copyAmt">کپی مبلغ</button></p>
+<p>واریز به کارت <span id="bank"></span> به نام <b id="cardName"></b></p>
+<p class="card" id="card">…</p>
+<button class="copy" id="copyCard">کپی شماره کارت</button>
+<p class="warn">⚠️ مبلغ یکتا را دقیق واریز کنید. فعال‌سازی خودکار بعد از تطبیق پیامک واریز بانک انجام می‌شود؛ رسید به‌تنهایی کافی نیست.</p>
+<label>پس از واریز، رسید را بارگذاری کنید:<input type="file" id="receipt" accept="image/*"></label>
+<button id="upload">بارگذاری رسید</button>
+<p id="msg"></p>
+</main>
+<script src="common.js"></script>
+<script>
+const token=new URLSearchParams(location.search).get("token")||"";
+let order=null;
+const $=id=>document.getElementById(id);
+async function load(){
+  try{const{data}=await callBackend(fetch,{path:"/rial/order",body:{token}});order=data;
+    $("amount").textContent=Number(data.amount).toLocaleString("en-US");
+    $("card").textContent=String(data.card).replace(/(\d{4})(?=\d)/g,"$1 ");
+    $("cardName").textContent=data.cardName||"";
+    if(data.status==="paid")$("msg").textContent="✅ پرداخت تایید و اشتراک فعال شد.";
+    tick();
+  }catch{$("msg").textContent="❌ لینک پرداخت معتبر نیست یا منقضی شده.";}
+}
+function tick(){if(!order)return;const left=Math.max(0,order.expiresAt-Date.now());
+  const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);
+  $("timer").textContent=m+":"+String(s).padStart(2,"0");
+  if(left>0)setTimeout(tick,1000);else $("msg").textContent="⏰ مهلت پرداخت تمام شد؛ از ربات دوباره شروع کنید.";}
+$("copyAmt").onclick=()=>navigator.clipboard.writeText(String(order.amount));
+$("copyCard").onclick=()=>navigator.clipboard.writeText(String(order.card));
+$("upload").onclick=async()=>{
+  const f=$("receipt").files[0];if(!f){$("msg").textContent="اول فایل رسید را انتخاب کنید.";return;}
+  if(f.size>8*1024*1024){$("msg").textContent="فایل رسید خیلی بزرگ است.";return;}
+  const buf=await f.arrayBuffer();
+  const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",buf))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  try{await callBackend(fetch,{path:"/rial/receipt",body:{token,receiptHash:hash}});
+    $("msg").textContent="✅ رسید ثبت شد؛ در انتظار تطبیق پیامک واریز بانک…";
+    const iv=setInterval(async()=>{const{data}=await callBackend(fetch,{path:"/rial/order",body:{token}});
+      if(data.status==="paid"){clearInterval(iv);$("msg").textContent="✅ پرداخت تایید و اشتراک فعال شد.";}},5000);
+  }catch{$("msg").textContent="❌ ثبت رسید ناموفق بود؛ دوباره تلاش کنید.";}
+};
+load();
+</script></body></html>
