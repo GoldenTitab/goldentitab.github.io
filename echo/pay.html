@@ -35,13 +35,6 @@ main{width:100%;max-width:27rem}
  border:1px solid rgba(0,182,240,.35);border-radius:.7rem;padding:.45rem .8rem;cursor:pointer;white-space:nowrap}
 .copy:active{transform:scale(.97)}
 .warn{color:#fbbf24;font-size:.88rem;margin:.4rem 0 0}
-.bank{display:flex;align-items:center;gap:.7rem;margin-top:1.1rem;color:#dbe4ff}
-.bankIcon{width:2.6rem;height:2.6rem;border-radius:.8rem;display:grid;place-items:center;font-size:1.25rem;
- background:rgba(0,182,240,.14);border:1px solid rgba(0,182,240,.3)}
-.bank small{display:block;color:#aebadd}
-.cardNum{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.8rem;
- background:rgba(7,11,26,.55);border:1px solid rgba(148,163,255,.18);border-radius:1rem;padding:.9rem 1rem}
-#card{direction:ltr;font-size:1.12rem;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
 .notice{margin-top:1.1rem;background:rgba(251,191,36,.09);border:1px solid rgba(251,191,36,.28);
  border-radius:1rem;padding:.9rem 1rem;color:#fde68a;font-size:.88rem;line-height:1.9}
 .drop{display:block;margin-top:.4rem;border:1.5px dashed rgba(125,211,252,.45);border-radius:1.1rem;padding:1.3rem 1rem;
@@ -66,20 +59,13 @@ button.primary:disabled{opacity:.55;cursor:wait}
   <div class="timerRow"><span>⏳ زمان باقی‌مانده</span><span id="timer">15:00</span></div>
   <div class="bar"><i id="barFill"></i></div>
 
-  <div class="step"><b>1</b> واریز به کارت</div>
+  <div class="step"><b>1</b> مبلغ پرداخت</div>
   <p class="label">مبلغ قابل پرداخت</p>
   <div class="amountRow">
     <div class="amount"><span id="amount">…</span> <small>تومان</small></div>
     <button class="copy" id="copyAmt" type="button">کپی مبلغ</button>
   </div>
   <p class="warn">⚠️ دقیقاً همین مبلغ رو واریز کن.</p>
-
-  <div class="bank"><span class="bankIcon">🏦</span>
-    <div>بلوبانک<small>به نام <span id="cardName">…</span></small></div>
-  </div>
-  <div class="cardNum"><span id="card">…</span>
-    <button class="copy" id="copyCard" type="button">کپی</button>
-  </div>
 
   <div class="notice">بعد از واریز، رسید رو آپلود کن. فعال‌سازی خودکار بعد از تطبیق پیامک واریز بانک انجام می‌شه؛ رسید به‌تنهایی کافی نیست.</div>
 
@@ -104,8 +90,6 @@ function setMsg(text,cls){const m=$("msg");m.textContent=text;m.className=cls||"
 async function load(){
   try{const{data}=await callBackend(fetch,{path:"/rial/order",body:{token}});order=data;
     $("amount").textContent=Number(data.amount).toLocaleString("en-US");
-    $("card").textContent=String(data.card).replace(/(\d{4})(?=\d)/g,"$1 ");
-    $("cardName").textContent=data.cardName||"";
     if(data.status==="paid")setMsg("✅ پرداخت تایید شد و اشتراکت فعاله.","ok");
     tick();
   }catch{setMsg("❌ لینک پرداخت معتبر نیست یا منقضی شده؛ از ربات دوباره شروع کن.","err");}
@@ -119,7 +103,6 @@ function tick(){if(!order)return;const left=Math.max(0,order.expiresAt-Date.now(
 async function copyText(text,btn){try{await navigator.clipboard.writeText(text);
   const old=btn.textContent;btn.textContent="کپی شد ✓";setTimeout(()=>btn.textContent=old,1600);}catch{}}
 $("copyAmt").onclick=e=>order&&copyText(String(order.amount),e.currentTarget);
-$("copyCard").onclick=e=>order&&copyText(String(order.card),e.currentTarget);
 $("receipt").onchange=()=>{const f=$("receipt").files[0];
   $("fileName").textContent=f?f.name:"";};
 $("upload").onclick=async()=>{
