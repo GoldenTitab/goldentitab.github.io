@@ -7,6 +7,8 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
 
+![Portfolio hero animation](docs/preview.gif)
+
 ## Overview
 
 This repository is the source of the personal site hosted on GitHub Pages at [goldentitab.github.io](https://goldentitab.github.io/). It presents Ali D. Shah as a designer and developer: a Computer Engineering student building simple, intuitive digital experiences, with a focus on UI/UX design, Flutter, and product thinking.
