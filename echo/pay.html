@@ -4,6 +4,8 @@
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070b1a">
 <title>Echo — پرداخت ریالی</title>
+<link rel="icon" type="image/png" sizes="180x180" href="../images/logo-echo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../images/logo-echo.png">
 <style>
 @font-face{font-family:Vazir;src:url(../fonts/vazir.woff2) format("woff2");font-weight:400 900;font-display:swap}
 *{box-sizing:border-box}
@@ -14,7 +16,7 @@ body{font-family:Vazir,system-ui,Tahoma,sans-serif;margin:0;min-height:100vh;col
 main{width:100%;max-width:27rem}
 .head{display:flex;align-items:center;justify-content:space-between;margin:.4rem .2rem 1rem}
 .brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
-.logo{width:2.4rem;height:2.4rem;border-radius:.8rem;display:grid;place-items:center;font-size:1.2rem;
+.logo{width:2.4rem;height:2.4rem;border-radius:.8rem;object-fit:cover;display:block;
  background:linear-gradient(135deg,#00b6f0,#8b5cf6);box-shadow:0 8px 24px rgba(0,182,240,.35)}
 .secure{font-size:.78rem;color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
  padding:.3rem .7rem;border-radius:99rem}
@@ -52,7 +54,7 @@ button.primary:disabled{opacity:.55;cursor:wait}
 </style></head>
 <body><main>
 <div class="head">
-  <div class="brand"><span class="logo">🔔</span> Echo</div>
+  <div class="brand"><img class="logo" src="../images/logo-echo.webp" alt="" width="38" height="38"> Echo</div>
   <span class="secure">🔒 پرداخت امن</span>
 </div>
 <section class="card">

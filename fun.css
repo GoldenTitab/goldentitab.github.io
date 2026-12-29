@@ -251,3 +251,11 @@ body[data-page=case] .case-sec .btn{padding:13px 22px}
 section[id]:not(.hero):not(.intro) h2::before{content:counter(s,decimal-leading-zero);display:block;font-size:.9rem;color:var(--on);background:var(--pop);width:fit-content;padding:0 10px;border-radius:99px;border:var(--b) solid var(--line);margin-bottom:var(--s1)}
 main>section:not(.hero):not(.intro) p{max-width:72ch}
 @media(prefers-reduced-motion:reduce){.stack-card,.card{transition:none}.stack-card:hover{transform:none}}
+
+/* approved project logos: badge on cards/stack, mark on detail + case pages */
+.card{position:relative}
+.pimg{position:relative}
+.card img.proj-logo,.pimg img.proj-logo{position:absolute;top:14px;inset-inline-start:14px;width:56px;height:56px;min-height:0;aspect-ratio:1;object-fit:cover;border:var(--b) solid var(--line);border-radius:16px;box-shadow:4px 4px 0 var(--sh)}
+#detail img.proj-logo{width:56px;height:56px;object-fit:cover;border:var(--b) solid var(--line);border-radius:16px;margin-bottom:10px}
+body[data-page=case] .phead h1 .proj-logo{width:56px;height:56px;object-fit:cover;border:var(--b) solid var(--line);border-radius:16px;vertical-align:middle;margin-inline-end:14px}
+@media(max-width:700px){.card img.proj-logo,.pimg img.proj-logo{width:44px;height:44px;border-radius:12px}body[data-page=case] .phead h1 .proj-logo{width:44px;height:44px;border-radius:12px}}
